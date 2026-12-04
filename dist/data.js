@@ -1,5 +1,5 @@
 import { expandCatalog } from './expanded.js'
-export const checked = '2026-11-25'
+export const checked = '2026-12-04'
 // Release stamp: set by `node release.mjs` — the date-time this exact commit was published.
 export const released = '2026-11-25T13:46:19Z'
 export const sources = {
@@ -107,8 +107,8 @@ const rows = [
   ['Claude Fable 5.1', 'Anthropic', 10, 0.25, 12.5, 50],
   ['Claude Fable 5.2', 'Anthropic', 8, 0.2, 10, 40],
   ['Gemini 3.8 Flash', 'Google', 0.75, 0.075, null, 3.75],
-  ['Gemini 4 Argon', 'Google', 2, 0.1, null, 10],
-  ['Gemini 4 Carbon', 'Google', 2, 0.1, null, 10],
+  ['Gemini 4 Argon', 'Google', 4, 0.2, null, 20],
+  ['Gemini 4 Carbon', 'Google', 4, 0.2, null, 20],
   ['Gemini 4 Hydrogen', 'Google', 1.5, 0.075, null, 7.5],
   ['Gemini 4 Neon', 'Google', 3, 0.15, null, 15],
   ['MAI-Code-1.1-Flash', 'Microsoft', 0.2, 0.02, null, 1.2],
@@ -250,13 +250,7 @@ for (const m of models) {
   if (m.name.startsWith('Gemini 3.'))
     m.notes.push('Promotional Copilot pricing through December 31, 2026.')
   if (m.name === 'Gemini 4 Argon')
-    m.notes.push(
-      'Promotional Copilot pricing until December 1, 2026. GitHub lists it as GA (Powerful) but not on Copilot Pro and not on GitHub.com.',
-    )
-  if (m.name === 'Gemini 4 Carbon')
-    m.notes.push(
-      'Promotional Copilot pricing until December 1, 2026; thereafter GitHub lists $4 input, $0.20 cached input and $20 output per 1M tokens.',
-    )
+    m.notes.push('GitHub lists it as GA (Powerful) but not on Copilot Pro and not on GitHub.com.')
   if (m.name === 'Gemini 4 Neon')
     m.notes.push(
       'GitHub lists it as GA (Versatile), available on Copilot Pro+, Max, Business and Enterprise (not Copilot Pro). Google positions it as close to Gemini 4 Carbon quality at a lower token cost per task.',

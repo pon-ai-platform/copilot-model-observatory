@@ -1,8 +1,8 @@
 {
-  "commit": "0ccdb944f9ad372af3d7a4b5eba263457cce6b22",
+  "commit": "fb5b6eb2eadbeb912ea9c35e2a8f43f24f18f751",
   "branch": "main",
-  "checked": "2026-11-25",
-  "released": "2026-11-25T13:46:19Z",
+  "checked": "2026-12-04",
+  "released": "2026-12-04T10:19:06Z",
   "models": 38,
   "withEvidence": 32,
   "defaultScored": 19,

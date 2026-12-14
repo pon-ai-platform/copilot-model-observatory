@@ -1,10 +1,10 @@
 {
-  "commit": "fb5b6eb2eadbeb912ea9c35e2a8f43f24f18f751",
+  "commit": "53b2b576399169b0e02524c85054e9cabaf0e0dc",
   "branch": "main",
-  "checked": "2026-12-04",
-  "released": "2026-12-04T10:19:06Z",
+  "checked": "2026-12-14",
+  "released": "2026-12-14T08:30:23Z",
   "models": 38,
-  "withEvidence": 32,
-  "defaultScored": 19,
-  "benchmarks": 32
+  "withEvidence": 33,
+  "defaultScored": 20,
+  "benchmarks": 33
 }

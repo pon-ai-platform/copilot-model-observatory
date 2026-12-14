@@ -1,4 +1,4 @@
-// Curated primary-source results, checked 2026-12-04. No imputed model results.
+// Curated primary-source results, checked 2026-12-14. No imputed results.
 export function expandCatalog(benchmarks, sources, models) {
   const additions = [
     [
@@ -89,7 +89,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'LiveBench 2.0 · release 2026-11-06 · 24 tasks',
       'https://livebench.ai/data/20261106/table.csv',
       'Fix a real bug, taken from a merged pull request, in a large production codebase frozen at a fixed snapshot. Mean task score 0–100.',
-      'Default General coding benchmark. Release 2026-11-06 replaces part of the task set and currently covers 19 catalog models, so scores from earlier releases are not mixed into this column. The 2026-10-14 edition and 2026-10-25 results remain in the historical view. Hidden tests check the fix; a fix that breaks existing behaviour scores 0.',
+      'Default General coding benchmark. Release 2026-11-06 replaces part of the task set and currently covers 20 catalog models, so scores from earlier releases are not mixed into this column. The 2026-10-14 edition and 2026-10-25 results remain in the historical view. Hidden tests check the fix; a fix that breaks existing behaviour scores 0.',
     ],
     [
       'livebench2old',
@@ -104,7 +104,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'vibecode',
       'Building apps',
       'Vibe Code Bench',
-      'v1.1.1 · 50 apps · updated 2026-12-03',
+      'v1.1.1 · 50 apps · updated 2026-12-11',
       'https://www.vals.ai/benchmarks/vibe-code-v1-1-1',
       'Build a complete web app from a one-page plain-language spec; automated browser tests click through each workflow.',
       'Current Vals AI edition re-grades the same OpenHands runs with a second judge reviewing failed checks and requires every test substep to pass. It is not a new model run. The private test set cannot be independently reproduced; fallbacks and provider refusals are flagged per result as published.',
@@ -122,7 +122,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'migration',
       'Migrating code',
       'Code Migration v1.1',
-      '130 tasks · v1.1 · updated 2026-12-02',
+      '130 tasks · v1.1 · updated 2026-12-09',
       'https://www.vals.ai/benchmarks/code-migration-v1-1',
       'Re-implement working programs in another language (30 CLI repositories into 4 target languages, plus 10 COBOL to Java); scored on hidden behaviour tests.',
       'Current Vals AI edition uses the Pi agent harness and revised hidden test suites. Scores are not directly comparable to v1.0; fallback and refusal flags are recorded per result where published.',
@@ -140,7 +140,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'cyber',
       'Secure coding',
       'CyberBench',
-      'v1.1 · 116 tasks · updated 2026-11-19',
+      'v1.1 · 116 tasks · updated 2026-12-03',
       'https://www.vals.ai/benchmarks/cyber',
       'Reproduce and patch OSS-Fuzz-style crashes (mostly memory safety) in real open-source native-code projects.',
       'Run by Vals AI. Provider refusals count as failures: several frontier models refuse about half of the tasks (GPT-6 Astra, GPT-6.1 Sol, Gemini 3.8 Flash), so these scores mix capability with safety policy. Special-access variants (Opus 5.5 CVP, Sonnet 5 Cyber Range) are kept as alternative setups.',
@@ -148,20 +148,29 @@ export function expandCatalog(benchmarks, sources, models) {
     [
       'ioi',
       'Algorithmic coding',
-      'IOI',
-      'IOI 2024–2026 (v2) · 18 problems · updated 2026-11-19',
+      'IOI v2',
+      'IOI 2024–2026 (v2) · 18 problems · updated 2026-12-09',
       'https://www.vals.ai/benchmarks/ioi',
       'International Olympiad in Informatics problems, graded with the official subtask tests (100 points per problem).',
-      'Run by Vals AI on public olympiad problems with withheld test data. Two models reach 100%, so the top of the scale is saturated; published uncertainty is wide for several entries.',
+      'Run by Vals AI using OpenCode, without a submission tool. A single final solution is graded against withheld tests. The archived v1 used a different harness and is not comparable.',
+    ],
+    [
+      'ioiold',
+      'Algorithmic coding · v1',
+      'IOI v1 · historical',
+      'IOI 2024–2025 (v1) · 12 problems · updated 2026-08-09',
+      'https://www.vals.ai/benchmarks/ioi-v1',
+      'Archived International Olympiad in Informatics results with interactive grading.',
+      'Vals AI adapted its Finance Agent harness for up to 50 graded submissions per problem, combining subtask credit across submissions. This edition is not used in the lens.',
     ],
     [
       'vcb100',
       'Implementing features',
       'Vibe Code Bench 1-100 v1.1',
-      '50 tasks · v1.1 · updated 2026-11-18',
+      '50 tasks · v1.1 · updated 2026-12-09',
       'https://www.vals.ai/benchmarks/vcb-1-100-v1-1',
       'Extend a working web app through up to ten dependent plain-language product requests without breaking what already works.',
-      'Current Vals AI edition uses revised prompts, workflows and failure review. Its private test set covers six catalog models; the archived v1 results remain separate. Fallbacks and provider refusals are flagged per result as published.',
+      'Current Vals AI edition uses revised prompts, workflows and failure review. Its private test set covers seven catalog models; the archived v1 results remain separate. Fallbacks and provider refusals are flagged per result as published.',
     ],
     [
       'vcb100old',
@@ -179,7 +188,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'LiveBench 2.0 · release 2026-11-06 · 18 tasks',
       'https://livebench.ai/data/20261106/table.csv',
       'Long-running work where early decisions must hold up: extending apps through changing requirements, running a codebase through simulated months of operations, building a compiler, performance optimisation. Mean task score 0–100.',
-      'Current long-horizon suite with deterministic grading. Release 2026-11-06 currently covers 19 catalog models; the earlier 2026-10-14 suite and 2026-10-25 results are retained separately in the historical view. Agentic task composition changed after 2026-10-14.',
+      'Current long-horizon suite with deterministic grading. Release 2026-11-06 currently covers 20 catalog models; the earlier 2026-10-14 suite and 2026-10-25 results are retained separately in the historical view. Agentic task composition changed after 2026-10-14.',
     ],
     [
       'lbagenticold',
@@ -194,7 +203,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'multimodal',
       'Fixing bugs',
       'SWE-bench Multimodal',
-      'Test split · 480 tasks · Vals AI run · updated 2026-12-02',
+      'Test split · 480 tasks · Vals AI run · updated 2026-12-09',
       'https://www.vals.ai/benchmarks/swebench-multimodal',
       'Resolve real JavaScript issues reported with screenshots, graded by the upstream SWE-bench harness.',
       'Run by Vals AI with mini-SWE-agent and network access closed (agents with internet access were found copying the upstream fix). Uncertainties are standard errors. The official SWE-bench leaderboard has no current catalog-model rows.',
@@ -203,7 +212,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'frontierswe',
       'Long-running agent work',
       'FrontierSWE v2',
-      'v2 · 34 tasks · mean@5 · updated 2026-11-16',
+      'v2 · 34 tasks · mean@5 · latest addition 2026-11-25',
       'https://www.frontierswe.com/',
       'Ultra-long-horizon engineering: 34 tasks of up to 20 hours each (implementation, performance optimisation, scientific computing, visual reasoning, AI research). Mean score over 5 trials, 0–100.',
       'Run by Proximal at maximum reasoning effort in its own Proximus harness (mini-SWE-agent plus compaction, vision and a submit tool), with clean-room verification. The ± is as published on the leaderboard. Changelog dates record when a model was added, not when it was evaluated, so result dates stay empty.',
@@ -215,7 +224,7 @@ export function expandCatalog(benchmarks, sources, models) {
       '132 private tasks · 3 attempts · Artificial Analysis',
       'https://artificialanalysis.ai/evaluations/frontiercode-2-0',
       'Changes to real open-source repositories, graded on whether a maintainer would merge them (tests plus a rubric of blocking and non-blocking checks). Mean score over three attempts per task.',
-      'Artificial Analysis runs Cognition’s FrontierCode 2.0 independently with its Stirrup harness (500-turn cap). Attempts that fail a blocking check or look up the solution score zero. The main value is each model’s highest reasoning effort; a better-scoring lower effort is kept as an alternative. No uncertainty or evaluation dates are published.',
+      'Artificial Analysis runs Cognition’s FrontierCode 2.0 independently with its Stirrup harness (500-turn cap). Attempts that fail a blocking check or look up the solution score zero. The main value is each model’s highest reasoning effort; better-scoring lower efforts are kept as alternatives. The publisher labels some Claude runs “Default Fallback”, which is retained in their settings. No uncertainty or evaluation dates are published.',
     ],
     [
       'mirrorcode',
@@ -227,7 +236,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'Run by Epoch AI (co-developed with METR) in an Inspect ReAct scaffold without internet: 15 Medium/Large programs, each in Go and Ada, 3 runs per task, 10B tokens and 7 days per attempt. Score = average rate of 100% solves; ± is the published standard error. The main value is each model’s highest reasoning effort. No per-result evaluation dates are shown.',
     ],
   ]
-  for (const [id, short, name, version, url, description, note] of additions) {
+  for (const [id, short, name, version, url, description, note, checked] of additions) {
     sources[id] = url
     benchmarks.push({
       id,
@@ -237,6 +246,7 @@ export function expandCatalog(benchmarks, sources, models) {
       subtitle: name,
       description,
       note,
+      ...(checked ? { checked } : {}),
       ...(['review', 'livebench2', 'livebench2old', 'lbagentic', 'lbagenticold'].includes(id)
         ? { unit: '/100' }
         : {}),
@@ -362,6 +372,7 @@ export function expandCatalog(benchmarks, sources, models) {
         context: 'Terminal-Bench 4.0 · alternative reasoning setting; main result unchanged.',
       })
   for (const [name, value, uncertainty, agent] of [
+    ['GPT-6.3 Astra', 68.2, 2.1, 'Codex · max'],
     ['Claude Opus 5.5', 65.8, 3.1, 'Claude Code · max'],
     ['Claude Fable 5.2', 65.8, 2.8, 'Claude Code · max'],
     ['Gemini 4 Carbon', 64.5, 3.2, 'Antigravity CLI · high'],
@@ -477,6 +488,7 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6.1 Terra', 89.2],
     ['GPT-6.2 Astra', 91.9],
     ['GPT-6.2 Sol', 83.7],
+    ['GPT-6.3 Astra', 89.1, 'max'],
     ['Grok 4.6', 76.7],
     ['Grok 4.7', 73.1],
     ['Kimi K3', 53.1],
@@ -523,6 +535,7 @@ export function expandCatalog(benchmarks, sources, models) {
       ...(version ? { version } : {}),
     })
   vals('vibecode', 'OpenHands · Vals harness', [
+    ['GPT-6.3 Astra', 85.22, 2.62, null, 'max'],
     ['Claude Fable 5.2', 83.52, 3.25, null, 'high', '2026-11-08'],
     ['Claude Sonnet 5.5', 80.88, 3.27, null, 'max', '2026-09-25'],
     ['Gemini 4 Neon', 80.23, 3.25, null, 'xhigh'],
@@ -631,6 +644,7 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Haiku 4.5', 7.55, 1.06, null, 'thinking · model 2025-10-01', '2026-06-10'],
   ])
   vals('migration', 'Pi agent · Vals harness', [
+    ['GPT-6.3 Astra', 91.83, 0.98, null, 'max'],
     ['Claude Sonnet 5.5', 86.88, 1.52, null, 'max', '2026-10-15'],
     [
       'Claude Fable 5.2',
@@ -721,7 +735,8 @@ export function expandCatalog(benchmarks, sources, models) {
     'Vals AI flag: 61 fallbacks to another model on 116 tasks (52.59%).',
   )
   alt('Claude Sonnet 5', 'cyber', 70.3, 5.65, 'Vals harness · max · Cyber Range access')
-  vals('ioi', 'Vals harness', [
+  vals('ioi', 'OpenCode · Vals harness', [
+    ['GPT-6.3 Astra', 94.44, 5.56, null, 'max'],
     ['Gemini 4 Argon', 100, 0, null, 'high', '2026-09-24'],
     ['GPT-6 Astra', 100, 0, null, 'max', '2026-09-09'],
     ['GPT-6.1 Sol', 96.89, 3.11, null, 'max', '2026-09-29'],
@@ -755,10 +770,19 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Sonnet 5', 45.0, 2.75, null, 'max', '2026-09-09'],
     ['Grok 4.5', 40.56, 3.95, null, 'high', '2026-09-09'],
   ])
+  vals('ioiold', 'Vals harness · interactive grading', [
+    ['GPT-5.6 Sol', 86.67, 1.67, null, 'max'],
+    ['GPT-5.6 Luna', 72.92, 5.08, null, 'max'],
+    ['Claude Fable 5', 72.25, 9.36, null, 'max'],
+    ['GPT-5.3-Codex', 43.83, 7.81, null, 'xhigh'],
+    ['GPT-5.4 nano', 15.25, 6.44, null, 'high · model 2026-03-17'],
+    ['Claude Haiku 4.5', 6.17, 2.52, null, 'thinking · high · model 2025-10-01'],
+  ])
   vals('vcb100', 'OpenHands · Vals harness', [
     ['GPT-6.2 Astra', 55.16, 5.78, null, 'max'],
     ['Gemini 4 Carbon', 49.73, 4.91, null, 'high'],
-    ['Gemini 4 Neon', 42.3, 4.99],
+    ['GPT-6.3 Astra', 49.28, 5.3, null, 'max'],
+    ['Gemini 4 Neon', 42.3, 4.99, null, 'high'],
     [
       'Claude Opus 5.5',
       30.95,
@@ -820,6 +844,7 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Haiku 5.5', 43.96, 2.27, null, 'max', '2026-10-12'],
     ['GPT-6.1 Sol', 43.54, 2.27, null, 'max', '2026-10-12'],
     ['GPT-6 Astra', 43.33, 2.26, null, 'max', '2026-10-12'],
+    ['GPT-6.3 Astra', 43.13, 2.26, null, 'max'],
     ['Grok 4.7', 42.92, 2.26, null, 'xhigh', '2026-10-12'],
     [
       'Gemini 3.8 Flash',
@@ -873,6 +898,7 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6.1 Terra', 55.3],
     ['GPT-6.2 Astra', 70.8],
     ['GPT-6.2 Sol', 63.6],
+    ['GPT-6.3 Astra', 74.4, 'max'],
     ['Grok 4.6', 18.7],
     ['Grok 4.7', 45.3],
     ['Kimi K3', 36.0],
@@ -954,21 +980,22 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Gemini 3.8 Flash', 19.6, 11.1],
   ])
     add(name, 'frontierswe', value, 'Proximus · max · 5 trials', null, { uncertainty })
-  for (const [name, value, effort] of [
-    ['Claude Fable 5.2', 48.8, 'max'],
-    ['Claude Opus 5.5', 46.9, 'max'],
+  for (const [name, value, setting] of [
+    ['Claude Fable 5.2', 48.8, 'max · default fallback'],
+    ['GPT-6.3 Astra', 48.1, 'persistent'],
+    ['Claude Opus 5.5', 46.9, 'max · default fallback'],
     ['GPT-6.2 Astra', 45.4, 'max'],
     ['GPT-6.2 Sol', 44.4, 'max'],
     ['Gemini 4 Neon', 44.4, 'xhigh'],
     ['GPT-6 Astra', 42.4, 'max'],
     ['GPT-6.1 Terra', 42.1, 'max'],
-    ['Claude Sonnet 5.5', 41.9, 'max'],
+    ['Claude Sonnet 5.5', 41.9, 'max · default fallback'],
     ['GPT-6.1 Sol', 40.6, 'max'],
     ['Gemini 4 Carbon', 40.6, 'high'],
     ['Gemini 4 Hydrogen', 39.0, 'xhigh'],
     ['GPT-6 Sol', 35.6, 'max'],
     ['Claude Haiku 5.5', 34.9, 'max'],
-    ['Claude Fable 5.1', 31.4, 'max'],
+    ['Claude Fable 5.1', 31.4, 'max · default fallback'],
     ['Grok 4.7', 28.9, 'xhigh'],
     ['Gemini 4 Argon', 25.7, 'high'],
     ['GPT-6 Luna', 25.2, 'max'],
@@ -977,23 +1004,27 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Sonnet 5', 17.6, 'max'],
     ['GPT-5.6 Luna', 17.6, 'max'],
     ['Kimi K3', 10.9, 'low'],
-    ['Claude Haiku 4.5', 0.4],
+    ['Claude Haiku 4.5', 0.4, 'reasoning'],
   ])
     add(
       name,
       'frontiercode',
       value,
-      effort ? `Stirrup · ${effort}` : 'Stirrup',
+      setting ? `Stirrup · ${setting}` : 'Stirrup',
       null,
-      effort === 'low' ? { context: 'Only the low-effort setting has been run.' } : {},
+      setting === 'low' ? { context: 'Only the low-effort setting has been run.' } : {},
     )
-  for (const [name, value, effort] of [
-    ['Claude Fable 5.2', 49.1, 'high'],
+  for (const [name, value, setting] of [
+    ['Claude Fable 5.2', 49.1, 'high · default fallback'],
+    ['GPT-6.3 Astra', 48.4, 'max'],
     ['GPT-6.2 Astra', 49.0, 'xhigh'],
-    ['Claude Fable 5.1', 35.5, 'xhigh'],
+    ['Claude Fable 5.1', 35.5, 'xhigh · default fallback'],
   ])
-    alt(name, 'frontiercode', value, undefined, `Stirrup · ${effort} (best-scoring effort)`)
+    alt(name, 'frontiercode', value, undefined, `Stirrup · ${setting} (best-scoring effort)`)
+  alt('GPT-6.2 Astra', 'frontiercode', 47.1, undefined, 'Stirrup · high')
+  alt('GPT-6.2 Astra', 'frontiercode', 46.6, undefined, 'Stirrup · medium')
   for (const [name, value, uncertainty, effort] of [
+    ['Claude Fable 5.2', 98.9, 1.1, 'max'],
     ['Claude Sonnet 5.5', 97.8, 1.5, 'max'],
     ['Claude Opus 5.5', 95.6, 2.6, 'max'],
     ['Claude Fable 5.1', 93.3, 3.9, 'max'],

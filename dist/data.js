@@ -1,5 +1,5 @@
 import { expandCatalog } from './expanded.js'
-export const checked = '2026-12-04'
+export const checked = '2026-12-14'
 // Release stamp: set by `node release.mjs` — the date-time this exact commit was published.
 export const released = '2026-12-04T10:19:06Z'
 export const sources = {
@@ -94,6 +94,7 @@ const rows = [
   ['GPT-6.1 Terra', 'OpenAI', 1, 0.05, 1.25, 5, 272, 2, 0.1, 2.5, 7.5],
   ['GPT-6.2 Astra', 'OpenAI', 8, 0.4, 10, 40, 272, 16, 0.8, 20, 60],
   ['GPT-6.2 Sol', 'OpenAI', 2, 0.1, 2.5, 10, 272, 4, 0.2, 5, 15],
+  ['GPT-6.3 Astra', 'OpenAI', 8, 0.4, 10, 40, 272, 16, 0.8, 20, 60],
   ['GPT Image 2.5 Flare', 'OpenAI', 5, 1.25, null, 30],
   ['Claude Haiku 4.5', 'Anthropic', 1, 0.1, 1.25, 5],
   ['Claude Haiku 5.5', 'Anthropic', 0.1, 0.01, 0.125, 0.5, 100, 0.5, 0.05, 0.625, 2.5],
@@ -101,7 +102,6 @@ const rows = [
   ['Claude Sonnet 5', 'Anthropic', 2, 0.2, 2.5, 10],
   ['Claude Sonnet 5.5', 'Anthropic', 2, 0.1, 2.5, 10],
   ['Claude Opus 4.8', 'Anthropic', 5, 0.5, 6.25, 25],
-  ['Claude Opus 4.8 (fast mode)', 'Anthropic', 10, 1, 12.5, 50],
   ['Claude Opus 5.5', 'Anthropic', 4, 0.2, 5, 20],
   ['Claude Fable 5', 'Anthropic', 10, 1, 12.5, 50],
   ['Claude Fable 5.1', 'Anthropic', 10, 0.25, 12.5, 50],
@@ -255,18 +255,21 @@ for (const m of models) {
     m.notes.push(
       'GitHub lists it as GA (Versatile), available on Copilot Pro+, Max, Business and Enterprise (not Copilot Pro). Google positions it as close to Gemini 4 Carbon quality at a lower token cost per task.',
     )
+  if (m.name === 'GPT-6.3 Astra')
+    m.notes.push(
+      'GitHub lists it as GA (Powerful), rolling out to Copilot Pro+, Max, Business and Enterprise since December 11, 2026.',
+      'OpenAI’s launch post (openai.com/index/introducing-gpt-6-3-astra) reports Terminal-Bench 4.1 67.3%, FrontierCode-AA 2.0 48.4% and Vals Code Migration v1.1 89.6%. Not scored; the publishers’ own results (Terminal-Bench 4.1 68.2% ± 2.1, Vals 91.83% ± 0.98) are listed separately.',
+    )
   if (m.name === 'GPT-6.1 Terra')
     m.notes.push(
       'OpenAI’s launch post (openai.com/index/introducing-gpt-6-1-terra) reports 50.3% on Terminal-Bench 4.0 at max reasoning effort and Vals AI’s mini-SWE-agent rerun reports 49.49% ± 1.82%; the official Terminal-Bench 4.0 (51.8%) and 4.1 Codex results are listed separately.',
     )
   if (m.name === 'GPT Image 2.5 Flare')
     m.notes.push(
-      'Public preview image-generation tool model invoked by the session’s reasoning model (not selectable in the chat picker, but managed via organization/enterprise model policy). Billed in AI credits at $5 text input ($1.25 cached), $8 image input ($2 cached) and $30 image output per 1M tokens; no text output price.',
+      'Dedicated model for Copilot image generation, generally available since December 10, 2026. Invoked by the session’s reasoning model (not selectable in the chat picker, but managed via organization/enterprise model policy). Billed in AI credits at $5 text input ($1.25 cached), $8 image input ($2 cached) and $30 image output per 1M tokens; no text output price.',
     )
   else if (m.utility)
     m.notes.push('Utility model: powers background features; not a selectable model in the picker.')
-  if (m.name.includes('fast mode'))
-    m.notes.push('GitHub lists GA status while retaining “preview” in the model name.')
   if (['Claude Fable 5', 'Claude Fable 5.1', 'GPT-5.6 Sol'].includes(m.name))
     m.notes.push(
       'Scale reports elevated refusal-related failures for this model on parts of SWE Atlas; included in published scores.',
@@ -305,7 +308,7 @@ for (const m of models) {
   }[m.name]
   if (deprecation)
     m.notes.push(
-      `GitHub will deprecate this model on ${deprecation[0]}; suggested alternative: ${deprecation[1]}.${m.name === 'Claude Haiku 4.5' ? ' It remains available to individual subscribers on annual plans.' : ''}`,
+      `GitHub announced ${deprecation[0]} as the deprecation date; suggested alternative: ${deprecation[1]}.${m.name === 'Claude Haiku 4.5' ? ' It remains available to individual subscribers on annual plans.' : ''}`,
     )
   if (m.provider === 'Microsoft')
     m.notes.push(

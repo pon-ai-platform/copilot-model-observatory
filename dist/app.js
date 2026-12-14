@@ -118,7 +118,16 @@ const views = {
   building: ['vibecode', 'vcb100', 'features', 'program', 'mirrorcode'],
   quality: ['cyber', 'review', 'optimization'],
   issues: ['terminal41', 'lbagentic', 'frontierswe', 'pro2', 'multimodal', 'verified', 'rebench'],
-  history: ['coding', 'livebench2old', 'lbagenticold', 'terminal', 'terminal4', 'pro', 'vcb100old'],
+  history: [
+    'coding',
+    'livebench2old',
+    'lbagenticold',
+    'terminal',
+    'terminal4',
+    'pro',
+    'vcb100old',
+    'ioiold',
+  ],
 }
 const topicTable = topicScores(models)
 const overview = () => state.view === 'overview'
@@ -348,7 +357,7 @@ function rates(p) {
     .join('')}</div>`
 }
 function evidenceCard(b, e, alternative = false) {
-  return `<article class="evidence"><div class="evidence-head"><strong>${b.name}${alternative ? ' · alternative setup' : ''}</strong><span class="number">${e.value.toFixed(2)}${b.unit || '%'}</span></div><p>${escape(e.agent)}${e.uncertainty != null ? ` · published uncertainty ±${e.uncertainty.toFixed(2)} points` : ''}</p>${e.context ? `<p>${escape(e.context)}</p>` : ''}<p>${escape(e.version || b.version)} · Result date: ${e.date || 'not published in captured table'} · Checked ${checked}</p><a href="${e.source}" target="_blank" rel="noopener">Original result & methodology ↗</a></article>`
+  return `<article class="evidence"><div class="evidence-head"><strong>${b.name}${alternative ? ' · alternative setup' : ''}</strong><span class="number">${e.value.toFixed(2)}${b.unit || '%'}</span></div><p>${escape(e.agent)}${e.uncertainty != null ? ` · published uncertainty ±${e.uncertainty.toFixed(2)} points` : ''}</p>${e.context ? `<p>${escape(e.context)}</p>` : ''}<p>${escape(e.version || b.version)} · Result date: ${e.date || 'not published in captured table'} · Checked ${b.checked ?? checked}</p><a href="${e.source}" target="_blank" rel="noopener">Original result & methodology ↗</a></article>`
 }
 function details(id) {
   const m = models.find((m) => m.id === id)
@@ -368,7 +377,7 @@ function details(id) {
             `${capabilities.find((b) => b.id === id).short} (${benchmarks.find((b) => b.id === state.selections[id]).name}): weight ${state.weights[id]} × ${m.evidence[state.selections[id]]?.value ?? 'missing'}`,
         )
   $('detailBody').innerHTML =
-    `<h2 id="detailTitle">${escape(m.name)}</h2><p class="detail-meta">${m.provider} · ${m.utility ? 'Background utility model' : 'Listed by GitHub Copilot'} · Checked ${checked} · Released ${released}</p><p class="detail-meta">Plan, IDE and organization policy can restrict access. <a href="${sources.availability}" target="_blank" rel="noopener">Availability matrix ↗</a></p>${m.notes.map((n) => `<p class="notes">${escape(n)}</p>`).join('')}<h3>Copilot pricing <span class="detail-meta">USD / 1M tokens</span></h3>${rates(m.price)}${m.long ? `<p class="detail-meta">Long-context tier: above ${m.long.threshold.toLocaleString()} input tokens</p>${rates(m.long)}` : ''}<p class="detail-meta">— means no separate rate listed. <a href="${sources.pricing}" target="_blank" rel="noopener">Official rate table ↗</a></p><h3>Published benchmark evidence</h3><p class="detail-meta">External agents, not Copilot. Uncertainty is reproduced as reported; no composite confidence interval is inferred.</p>${
+    `<h2 id="detailTitle">${escape(m.name)}</h2><p class="detail-meta">${m.provider} · ${m.utility ? 'Background utility model' : 'Listed by GitHub Copilot'} · Catalog checked ${checked} · Released ${released}</p><p class="detail-meta">Plan, IDE and organization policy can restrict access. <a href="${sources.availability}" target="_blank" rel="noopener">Availability matrix ↗</a></p>${m.notes.map((n) => `<p class="notes">${escape(n)}</p>`).join('')}<h3>Copilot pricing <span class="detail-meta">USD / 1M tokens</span></h3>${rates(m.price)}${m.long ? `<p class="detail-meta">Long-context tier: above ${m.long.threshold.toLocaleString()} input tokens</p>${rates(m.long)}` : ''}<p class="detail-meta">— means no separate rate listed. <a href="${sources.pricing}" target="_blank" rel="noopener">Official rate table ↗</a></p><h3>Published benchmark evidence</h3><p class="detail-meta">External agents, not Copilot. Uncertainty is reproduced as reported; no composite confidence interval is inferred.</p>${
       benchmarks
         .filter((b) => m.evidence[b.id])
         .map((b) => evidenceCard(b, m.evidence[b.id]))
@@ -397,8 +406,9 @@ for (const p of [...new Set(models.map((m) => m.provider))].sort())
   $('provider').add(new Option(p, p))
 weightControls()
 render()
+const earlierChecks = benchmarks.filter((b) => b.checked && b.checked < checked)
 document.querySelector('footer span').textContent =
-  `Independent reference · sources checked ${new Date(checked + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · released ${released.slice(11, 16)} UTC ${released.slice(0, 10)}`
+  `Independent reference · sources checked ${new Date(checked + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · released ${released.slice(11, 16)} UTC ${released.slice(0, 10)}${earlierChecks.length ? ` · earlier checks: ${earlierChecks.map((b) => `${b.name} ${b.checked}`).join(', ')}` : ''}`
 const snapshotBadge = document.getElementById('snapshotDate')
 if (snapshotBadge)
   snapshotBadge.textContent = new Date(checked + 'T00:00:00Z')
@@ -412,7 +422,7 @@ if (snapshotBadge)
 $('sourceCards').innerHTML = benchmarks
   .map(
     (b) =>
-      `<article class="source-card"><a href="${sources[b.id]}" target="_blank" rel="noopener">${b.name} ↗</a><p>${b.description}</p><p class="source-coverage">${models.filter((m) => Number.isFinite(m.evidence[b.id]?.value)).length} of ${models.length} models with evidence${models.some((m) => !m.utility && Number.isFinite(m.evidence[b.id]?.value)) ? '' : ' · no selectable-model coverage'}</p><p>${b.note}</p><small>${b.version} · checked ${checked}</small></article>`,
+      `<article class="source-card"><a href="${sources[b.id]}" target="_blank" rel="noopener">${b.name} ↗</a><p>${b.description}</p><p class="source-coverage">${models.filter((m) => Number.isFinite(m.evidence[b.id]?.value)).length} of ${models.length} models with evidence${models.some((m) => !m.utility && Number.isFinite(m.evidence[b.id]?.value)) ? '' : ' · no selectable-model coverage'}</p><p>${b.note}</p><small>${b.version} · checked ${b.checked ?? checked}</small></article>`,
   )
   .join('')
 $('sortLens').addEventListener('click', () => {
@@ -486,6 +496,7 @@ if (context?.registerTool) {
     annotations: { readOnlyHint: true },
     execute: () => ({
       checked,
+      benchmarkChecks: Object.fromEntries(benchmarks.map((b) => [b.id, b.checked ?? checked])),
       mode: state.mode,
       topicWeights: state.topicWeights,
       weights: state.weights,

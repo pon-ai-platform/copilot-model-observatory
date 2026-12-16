@@ -1,5 +1,5 @@
 import { expandCatalog } from './expanded.js'
-export const checked = '2026-12-14'
+export const checked = '2026-12-16'
 // Release stamp: set by `node release.mjs` — the date-time this exact commit was published.
 export const released = '2026-12-14T08:30:23Z'
 export const sources = {
@@ -103,11 +103,8 @@ const rows = [
   ['Claude Sonnet 5.5', 'Anthropic', 2, 0.1, 2.5, 10],
   ['Claude Opus 4.8', 'Anthropic', 5, 0.5, 6.25, 25],
   ['Claude Opus 5.5', 'Anthropic', 4, 0.2, 5, 20],
-  ['Claude Fable 5', 'Anthropic', 10, 1, 12.5, 50],
   ['Claude Fable 5.1', 'Anthropic', 10, 0.25, 12.5, 50],
   ['Claude Fable 5.2', 'Anthropic', 8, 0.2, 10, 40],
-  ['Gemini 3.8 Flash', 'Google', 0.75, 0.075, null, 3.75],
-  ['Gemini 4 Argon', 'Google', 4, 0.2, null, 20],
   ['Gemini 4 Carbon', 'Google', 4, 0.2, null, 20],
   ['Gemini 4 Hydrogen', 'Google', 1.5, 0.075, null, 7.5],
   ['Gemini 4 Neon', 'Google', 3, 0.15, null, 15],
@@ -115,8 +112,8 @@ const rows = [
   ['MAI Code 2', 'Microsoft', 0.5, 0.025, null, 2.5],
   ['MAI Code 2 Flash', 'Microsoft', 0.05, 0.005, null, 0.25],
   ['Kimi K3', 'Moonshot AI', 3, 0.3, null, 15],
+  ['Kimi K3.1 Pro', 'Moonshot AI', 2, 0.2, null, 10],
   ['Grok 4.5', 'xAI', 2, 0.5, null, 6, 200, 4, 1, null, 12],
-  ['Grok 4.6', 'xAI', 2, 0.5, null, 6, 200, 4, 1, null, 12],
   ['Grok 4.7', 'xAI', 2, 0.5, null, 6, 200, 4, 1, null, 12],
   ['GPT-4o', 'OpenAI', null, null, null, null],
   ['GPT-4o mini', 'OpenAI', null, null, null, null],
@@ -143,7 +140,6 @@ for (const [name, value, setting] of [
   ['Claude Fable 5.1', 86.4, 'Max Effort'],
   ['Claude Opus 5.5', 89.3, 'Thinking Max Effort'],
   ['Claude Sonnet 5.5', 88.9, 'xHigh Effort'],
-  ['Claude Fable 5', 86, 'Max Effort'],
   ['GPT-5.6 Luna', 82.9, 'Max Effort'],
   ['GPT-5.6 Sol', 83.9, 'Max Effort'],
   ['Claude Opus 4.8', 81.8, 'Thinking Max Effort'],
@@ -153,9 +149,7 @@ for (const [name, value, setting] of [
   ['Kimi K3', 81.4, 'not specified'],
   ['GPT-6 Luna', 79, 'Max Effort'],
   ['Claude Sonnet 4.6', 79.3, 'Thinking Medium Effort'],
-  ['Grok 4.6', 76.8, 'xHigh'],
   ['Claude Haiku 5.5', 76.4, 'xHigh Effort'],
-  ['Gemini 3.8 Flash', 72.5, 'High'],
   ['Grok 4.7', 77.2, 'xHigh'],
   ['GPT-5.4 nano', 70.8, 'xHigh'],
   ['Grok 4.5', 68.6, 'not specified'],
@@ -184,7 +178,6 @@ const atlasIds = ['qna', 'tests', 'refactor']
 const atlas = [
   ['GPT-6 Astra', 'Codex · xHigh', [59.14, 4.88], [50.74, 5.91], [59.05, 6.43]],
   ['Claude Fable 5.1', 'Claude Code · xHigh', [59.95, 4.85], [67.04, 5.33], [56.67, 6.52]],
-  ['Claude Fable 5', 'Claude Code · xHigh', [39, 5], [55.6, 5.8], [54.76, 6.76]],
   [
     'Claude Opus 4.8',
     'Claude Code · xHigh where specified',
@@ -200,13 +193,6 @@ const atlas = [
     [31.2, 5],
     [31.76, 6.24],
     [32.21, 6.77],
-  ],
-  [
-    'Gemini 3.8 Flash',
-    'Mini-SWE-Agent · effort not specified',
-    [47.04, 5.08],
-    [53.7, 5.86],
-    [44.76, 6.76],
   ],
 ]
 for (const [name, agent, ...values] of atlas)
@@ -247,10 +233,6 @@ get('Claude Haiku 4.5').evidence.pro = {
   source: sources.pro,
 }
 for (const m of models) {
-  if (m.name.startsWith('Gemini 3.'))
-    m.notes.push('Promotional Copilot pricing through December 31, 2026.')
-  if (m.name === 'Gemini 4 Argon')
-    m.notes.push('GitHub lists it as GA (Powerful) but not on Copilot Pro and not on GitHub.com.')
   if (m.name === 'Gemini 4 Neon')
     m.notes.push(
       'GitHub lists it as GA (Versatile), available on Copilot Pro+, Max, Business and Enterprise (not Copilot Pro). Google positions it as close to Gemini 4 Carbon quality at a lower token cost per task.',
@@ -270,11 +252,11 @@ for (const m of models) {
     )
   else if (m.utility)
     m.notes.push('Utility model: powers background features; not a selectable model in the picker.')
-  if (['Claude Fable 5', 'Claude Fable 5.1', 'GPT-5.6 Sol'].includes(m.name))
+  if (['Claude Fable 5.1', 'GPT-5.6 Sol'].includes(m.name))
     m.notes.push(
       'Scale reports elevated refusal-related failures for this model on parts of SWE Atlas; included in published scores.',
     )
-  if (['Claude Fable 5', 'Claude Fable 5.1', 'Claude Fable 5.2'].includes(m.name))
+  if (['Claude Fable 5.1', 'Claude Fable 5.2'].includes(m.name))
     m.notes.push(
       'GitHub says Anthropic retains prompts and outputs by default for safety monitoring. Eligible enterprises can request zero data retention through 2026; administrator enablement is still required.',
     )
@@ -297,18 +279,18 @@ for (const m of models) {
       'Promotional Copilot pricing until May 17, 2027; thereafter GitHub lists $0.10 input, $0.01 cached input and $0.50 output per 1M tokens.',
       'Microsoft’s launch post (microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash) reports vendor-run results at max effort through Copilot CLI: DeepSWE 1.1 59.9, Terminal-Bench 2.1 78.3, SWE Atlas 44.8. Not independently published; not scored.',
     )
-  const deprecation = {
-    'Claude Fable 5': ['December 14, 2026', 'Claude Fable 5.2'],
-    'Claude Haiku 4.5': ['December 14, 2026', 'Claude Haiku 5.5'],
-    'Gemini 3.8 Flash': ['December 14, 2026', 'Gemini 4 Hydrogen'],
-    'Gemini 4 Argon': ['December 14, 2026', 'Gemini 4 Carbon'],
-    'Grok 4.6': ['December 14, 2026', 'Grok 4.7'],
-    'Kimi K3': ['December 14, 2026', 'to be announced'],
-    'MAI-Code-1.1-Flash': ['December 18, 2026', 'MAI Code 2 Flash'],
-  }[m.name]
-  if (deprecation)
+  if (m.name === 'Claude Haiku 4.5')
     m.notes.push(
-      `GitHub announced ${deprecation[0]} as the deprecation date; suggested alternative: ${deprecation[1]}.${m.name === 'Claude Haiku 4.5' ? ' It remains available to individual subscribers on annual plans.' : ''}`,
+      'GitHub deprecated this model on December 14, 2026; it remains available to individual subscribers on annual Copilot plans.',
+    )
+  if (m.name === 'Kimi K3') m.notes.push('GitHub moved its deprecation date to December 18, 2026.')
+  if (m.name === 'Kimi K3.1 Pro')
+    m.notes.push(
+      'Generally available in Copilot’s Powerful category since December 15, 2026, hosted by GitHub on Fireworks AI. Rolling out to Pro, Pro+, Max, Business and Enterprise on usage-based billing; off by default for Business and Enterprise. Annual plans still using premium requests are excluded.',
+    )
+  if (m.name === 'MAI-Code-1.1-Flash')
+    m.notes.push(
+      'GitHub announced December 18, 2026 as the deprecation date; suggested alternative: MAI Code 2 Flash.',
     )
   if (m.provider === 'Microsoft')
     m.notes.push(

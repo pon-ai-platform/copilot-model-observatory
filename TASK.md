@@ -166,6 +166,7 @@ From README + `check.mjs`; enforced by assertions:
 3. Re-check each leaderboard in §3 for new rows/editions; add evidence with `agent`, `date`, `uncertainty`, `source`. Update `sources` URLs when a page moves. LiveBench is a live leaderboard over a fixed edition — new rows can appear for catalog models at any time without an edition bump.
 4. Update `checked` in `dist/data.js` (and the "This version was checked on …" line in README) to the new date.
 5. Update this file: model inventory table, coverage column, gap list.
+6. For a model launch, draft a channel announcement using [the template below](#9-channel-release-notes).
 
 ## 7. Gates (all must pass before deploy)
 
@@ -192,3 +193,31 @@ git add dist/ && git commit -m "Stamp release <ISO timestamp>" && git push origi
 ```
 
 `check.mjs` enforces: `checked` is YYYY-MM-DD; `released` is an ISO date-time with `Z`; `released ≥ checked`; `version.json` matches both stamps and the current dataset counts and carries a commit hash; the `index.html` static snapshot and footer match the source-check date and release time; every JS/CSS URL in `index.html` (including the import map for `data.js`/`scoring.js`/`expanded.js`) carries `?v=`, which the release rewrites to the stamp, because the custom domain caches JS/CSS for 4 hours. The pending-release mode relaxes only the expected old checked date/counts before deployment; `release.mjs` runs the strict gate after stamping.
+
+## 9. Channel release notes
+
+Use this format for new-model announcements. For a batch, give each new model its own short benchmark summary and use one shared Observatory section.
+
+**[Model] is now available in GitHub Copilot**
+
+**What [model] is**
+
+- [Provider, what the model is for, and GitHub's availability status and category.]
+- [Eligible plans and any rollout, billing, or admin enablement restrictions.]
+- [Copilot price per 1M tokens: input, cached input, and output. Mention relevant tiers or promotional end dates.]
+
+**What it can do**
+
+[One sentence on where the verified results stand out.]
+
+- **[Plain-language task]** ([benchmark and edition]): [score, published uncertainty and verified rank if useful]. [Comparable result from the previous model or a relevant peer.]
+- [Repeat for a few useful benchmarks. Mention a meaningful weakness or missing evidence when it affects the recommendation.]
+
+**What changed in the Observatory**
+
+- [Models added or retired, noteworthy benchmark additions or refreshes, and any verified changes to topic scores or coverage.]
+- [If the update has not been deployed, say it is coming in the next Observatory release.]
+
+https://copilot-models.pon-ai.com/
+
+Verify pricing and access against GitHub and benchmark claims against the current Observatory snapshot and publisher sources. Compare like-for-like editions and explain harness or effort differences where they matter. If quoting a rank, check the exact benchmark view and ties; benchmarking ranks, topic scores, and the overall lens are different. Omit unverified ranks, and label vendor figures as vendor-reported rather than independent results.

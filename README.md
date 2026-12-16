@@ -55,6 +55,8 @@ npm run release:deploy  # the same, then deploy dist to Cloudflare Pages
 
 `release.mjs` refuses to run on a dirty tree or an unpushed HEAD (README rule: the deployed archive must match a commit), stamps the current UTC date-time, regenerates `version.json` from the pushed commit, and runs every gate before deploying. Commit and push the verified data changes first, using the pending-release check when the previous stamps are stale; after deployment, commit and push the regenerated stamp files so the repo matches what was published. The static snapshot and source-check date come from `checked`, not the release clock. The date and time on the site therefore always reflect the last release; `checked` still records when the data sources were last verified by hand.
 
+For new model announcements, use the [channel release-note template](TASK.md#9-channel-release-notes).
+
 ## Deployment
 
 Deployed to Cloudflare Pages on the Pon AI account as the `copilot-model-observatory` project. Do not deploy with a bare `wrangler pages deploy` — use the release workflow, which stamps the release date-time (`released` in `dist/data.js`, the footer in `dist/index.html`, and `dist/version.json`), runs all gates, and only then deploys:

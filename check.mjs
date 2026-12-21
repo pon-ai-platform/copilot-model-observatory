@@ -50,20 +50,39 @@ assert.equal(
   ),
   false,
 )
-assert.equal(models.length, 35)
-assert.equal(benchmarks.length, 33)
+assert.equal(models.length, 34)
+assert.equal(benchmarks.length, 34)
 assert.equal(new Set(benchmarks.map((b) => b.id)).size, benchmarks.length)
 assert.equal(models.filter((m) => m.evidence.vibecode).length, 19)
-assert.equal(models.filter((m) => m.evidence.vibecodeold).length, 27)
+assert.equal(models.filter((m) => m.evidence.vibecodeold).length, 26)
 assert.equal(
   benchmarks.find((b) => b.id === 'vibecode').version,
-  'v1.1.1 · 50 apps · updated 2026-12-14',
+  'v1.1.1 · 50 apps · updated 2026-12-20',
 )
 assert.equal(
   benchmarks.find((b) => b.id === 'vibecodeold').name,
   'Vibe Code Bench v1.1 · historical',
 )
 assert.equal(models.filter((m) => m.evidence.frontierswe).length, 12)
+assert.equal(
+  benchmarks.find((benchmark) => benchmark.id === 'rebench').version,
+  'Window 2026-07-01 → 2026-11-01 · 100 tasks · 91 repositories',
+)
+assert.deepEqual(
+  models
+    .filter((model) => model.evidence.rebench)
+    .map(({ name, evidence: { rebench } }) => [name, rebench.value, rebench.uncertainty])
+    .sort((left, right) => right[1] - left[1]),
+  [
+    ['Gemini 4 Neon', 82.7, 0.33],
+    ['GPT-6.3 Astra', 79.3, 0.88],
+    ['GPT-6.2 Astra', 78.3, 2.33],
+    ['Claude Fable 5.2', 78, 0.58],
+    ['GPT-6.2 Sol', 72.7, 1.2],
+    ['Claude Opus 5.5', 68.3, 0.67],
+    ['Kimi K3.1 Pro', 43.8, 1.17],
+  ],
+)
 assert.equal(models.filter((m) => m.evidence.frontiercode).length, 22)
 assert.equal(models.filter((m) => m.evidence.mirrorcode).length, 20)
 for (const benchmark of benchmarks.filter((b) => b.checked)) {
@@ -81,7 +100,9 @@ assert.equal(
     'frontierswe',
     'lbagentic',
     'livebench2',
+    'livebench2nov',
     'mirrorcode',
+    'rebench',
     'terminal41',
     'vcb100',
     'vibecode',
@@ -92,7 +113,7 @@ assert.equal(
   assert.equal(neon.evidence.frontiercode.agent, 'Stirrup · xhigh')
   assert.equal(neon.evidence.frontierswe.value, 62.4)
   assert.equal(neon.evidence.frontierswe.uncertainty, 8.4)
-  assert.equal(neon.evidence.livebench2.value, 89.7)
+  assert.equal(neon.evidence.livebench2.value, 79)
   assert.equal(neon.evidence.lbagentic.value, 82.6)
   assert.deepEqual(neon.evidence.terminal41, {
     value: 61.2,
@@ -125,7 +146,7 @@ assert.equal(
     assert.equal(Object.keys(models.find((m) => m.name === name).evidence).length, 0)
 }
 assert.equal(models.filter((m) => Object.keys(m.evidence).length).length, 30)
-assert.equal(models.filter((m) => score(m, defaults).value !== null).length, 18)
+assert.equal(models.filter((m) => score(m, defaults).value !== null).length, 14)
 assert.equal(benchmarks.find((b) => b.id === 'migration').name, 'Code Migration v1.1')
 assert.equal(benchmarks.find((b) => b.id === 'migrationold').name, 'Code Migration v1.0')
 assert.equal(sources.migration, 'https://www.vals.ai/benchmarks/code-migration-v1-1')
@@ -158,7 +179,7 @@ assert.deepEqual(astra63.price, { input: 8, cached: 0.4, write: 10, output: 40 }
 assert.deepEqual(astra63.long, { threshold: 272000, input: 16, cached: 0.8, write: 20, output: 60 })
 for (const [id, value, uncertainty, agent] of [
   ['terminal41', 68.2, 2.1, 'Codex · max'],
-  ['livebench2', 89.1, undefined, 'LiveBench 2.0 · single run · max effort'],
+  ['livebench2', 88.6, undefined, 'LiveBench 2.0 · single run · max effort'],
   ['lbagentic', 74.4, undefined, 'LiveBench 2.0 · single run · max effort'],
   ['frontiercode', 48.1, undefined, 'Stirrup · persistent'],
   ['vibecode', 85.22, 2.62, 'OpenHands · Vals harness · max'],
@@ -189,11 +210,22 @@ assert.equal(byName('Claude Haiku 4.5').evidence.frontiercode.agent, 'Stirrup ·
 assert.ok(byName('Claude Haiku 4.5').notes.some((n) => n.includes('annual Copilot plans')))
 for (const name of ['Claude Fable 5', 'Gemini 3.8 Flash', 'Gemini 4 Argon', 'Grok 4.6'])
   assert.equal(byName(name), undefined, name)
-assert.ok(byName('Kimi K3').notes.some((n) => n.includes('December 18, 2026')))
-assert.equal(byName('Kimi K3').evidence.mirrorcode, undefined)
+assert.ok(!models.some((model) => ['Kimi K3', 'MAI-Code-1.1-Flash'].includes(model.name)))
+const helium = byName('Gemini Helium')
+assert.deepEqual(helium.price, { input: 1.5, cached: 0.075, write: null, output: 7.5 })
+assert.equal(helium.long, null)
+assert.equal(score(helium, defaults).value, 73.8)
+assert.equal(helium.evidence.livebench2nov, undefined)
+assert.equal(helium.evidence.lbagentic.value, 72)
+assert.equal(helium.evidence.vibecode.value, 74.88)
+assert.equal(helium.evidence.vibecode.uncertainty, 3.9)
+assert.equal(helium.evidence.vibecode.refusals, 0.02)
+assert.equal(helium.evidence.frontierswe.value, 55.2)
+assert.equal(helium.evidence.frontierswe.uncertainty, 8.6)
+assert.equal(helium.evidence.frontiercode.value, 40.2)
 const kimiPro = byName('Kimi K3.1 Pro')
 assert.deepEqual(kimiPro.price, { input: 2, cached: 0.2, write: null, output: 10 })
-assert.equal(score(kimiPro, defaults).value, 67.8)
+assert.equal(score(kimiPro, defaults).value, 51)
 for (const [id, value, uncertainty, agent] of [
   ['terminal4', 60.9, 4.1, 'Claude Code · max'],
   ['terminal41', 59.7, 4.2, 'Claude Code · max'],
@@ -274,19 +306,27 @@ for (const [name, coding, agentic] of [
   ['GPT-6.1 Terra', 89.2, 55.3],
   ['GPT-6.2 Astra', 91.9, 70.8],
   ['GPT-6.2 Sol', 83.7, 63.6],
+  ['GPT-6.3 Astra', 89.1, 74.4],
   ['Grok 4.7', 73.1, 45.3],
-  ['Kimi K3', 53.1, 36],
   ['Kimi K3.1 Pro', 67.8, 38.7],
 ]) {
-  assert.equal(byName(name).evidence.livebench2.value, coding, name)
+  assert.equal(byName(name).evidence.livebench2nov.value, coding, name)
   assert.equal(byName(name).evidence.lbagentic.value, agentic, name)
 }
-for (const id of ['livebench2', 'lbagentic'])
-  assert.equal(models.filter((m) => m.evidence[id]).length, 18)
+for (const [id, edition, count] of [
+  ['livebench2', '20261216', 14],
+  ['livebench2nov', '20261106', 17],
+  ['lbagentic', '20261106', 18],
+]) {
+  assert.equal(sources[id], `https://livebench.ai/data/${edition}/table.csv`)
+  assert.equal(models.filter((m) => m.evidence[id]).length, count)
+}
+assert.equal(byName('GPT-6.2 Astra').evidence.livebench2, undefined)
+assert.equal(score(byName('GPT-6.2 Astra'), defaults).value, null)
 for (const id of ['livebench2old', 'lbagenticold']) {
-  assert.equal(models.filter((m) => m.evidence[id]).length, 19)
+  assert.equal(models.filter((m) => m.evidence[id]).length, 18)
   const alternatives = models.flatMap((m) => m.alternatives.filter((a) => a.benchmark === id))
-  assert.equal(alternatives.length, 11)
+  assert.equal(alternatives.length, 10)
   for (const a of alternatives) {
     assert.ok(a.version.includes('2026-10-25'))
     assert.equal(a.source, 'https://livebench.ai/data/20261025/table.csv')
@@ -303,6 +343,7 @@ for (const [name, value, uncertainty] of [
   ['GPT-6.2 Astra', 62.1, 2.3],
   ['GPT-6.2 Sol', 61.5, 2.8],
   ['Gemini 4 Neon', 61.2, 2.8],
+  ['Gemini Helium', 60.6, 3.4],
   ['GPT-6.1 Sol', 60.9, 3.0],
   ['GPT-6 Astra', 60.3, 2.8],
   ['Claude Fable 5.1', 57.6, 3.3],
@@ -313,7 +354,6 @@ for (const [name, value, uncertainty] of [
   ['Grok 4.7', 38.8, 3.6],
   ['GPT-5.6 Sol', 38.5, 3.8],
   ['Claude Opus 4.8', 23.6, 3.6],
-  ['Kimi K3', 23, 3.7],
   ['GPT-5.6 Luna', 17.6, 2.9],
   ['GPT-6 Luna', 15.2, 2.7],
   ['Grok 4.5', 12.4, 2.6],
@@ -324,8 +364,7 @@ for (const [name, value, uncertainty] of [
   assert.equal(byName(name).evidence.terminal41.date, null, name)
 }
 assert.equal(models.filter((m) => m.evidence.terminal41).length, 24)
-assert.equal(models.filter((m) => m.evidence.terminal4).length, 17)
-assert.equal(byName('Kimi K3').evidence.terminal4.uncertainty, 3.8)
+assert.equal(models.filter((m) => m.evidence.terminal4).length, 16)
 assert.ok(byName('Claude Fable 5.1').evidence.terminal41.agent.includes('xhigh'))
 assert.equal(
   models.flatMap((m) => m.alternatives.filter((a) => a.benchmark === 'terminal41')).length,
@@ -387,12 +426,12 @@ for (const [name, value, uncertainty] of [
   assert.equal(byName(name).evidence.vibecode.uncertainty, uncertainty, name)
 }
 assert.equal(byName('Claude Fable 5.2').evidence.migrationold, undefined)
-assert.equal(models.filter((m) => m.evidence.migration).length, 10)
-assert.equal(models.filter((m) => m.evidence.migrationold).length, 18)
+assert.equal(models.filter((m) => m.evidence.migration).length, 9)
+assert.equal(models.filter((m) => m.evidence.migrationold).length, 17)
 assert.equal(byName('Claude Sonnet 5').evidence.migration, undefined)
 assert.equal(byName('Claude Sonnet 5').evidence.migrationold.value, 44.39)
 assert.equal(byName('GPT-6 Astra').evidence.ioi.date, '2026-09-09')
-assert.equal(models.filter((m) => m.evidence.ioi).length, 17)
+assert.equal(models.filter((m) => m.evidence.ioi).length, 16)
 assert.equal(models.filter((m) => m.evidence.ioiold).length, 5)
 assert.equal(defaultSelections.algorithmic, 'ioi')
 assert.ok(byName('GPT-5.6 Sol').evidence.ioi.agent.startsWith('OpenCode'))
@@ -413,7 +452,7 @@ assert.equal(byName('Claude Opus 5.5').evidence.vcb100old.date, '2026-09-21')
 assert.equal(byName('Gemini 4 Carbon').evidence.vcb100.value, 49.73)
 assert.equal(byName('Gemini 4 Carbon').evidence.vcb100old, undefined)
 assert.equal(models.filter((m) => m.evidence.vcb100).length, 7)
-assert.equal(models.filter((m) => m.evidence.vcb100old).length, 8)
+assert.equal(models.filter((m) => m.evidence.vcb100old).length, 7)
 assert.equal(byName('GPT-6 Astra').evidence.multimodal.uncertainty, 2.26)
 assert.equal(byName('Claude Opus 5.5').evidence.multimodal.uncertainty, 2.09)
 assert.equal(byName('Claude Fable 5.2').evidence.multimodal.uncertainty, 2.21)
@@ -429,10 +468,7 @@ assert.equal(byName('Gemini 4 Carbon').evidence.vibecodeold.date, '2026-10-24')
 assert.equal(byName('Claude Fable 5.1').evidence.vcb100old.refusals, undefined)
 assert.deepEqual(
   models.filter((m) => m.evidence.features).map((m) => [m.name, m.evidence.features.value]),
-  [
-    ['GPT-5.6 Sol', 12],
-    ['Kimi K3', 7],
-  ],
+  [['GPT-5.6 Sol', 12]],
 )
 for (const m of models)
   for (const id of ['terminal4', 'terminal41'])
@@ -532,7 +568,7 @@ assert.ok(
     ),
 )
 const terra = models.find((m) => m.name === 'GPT-6.1 Terra')
-assert.equal(score(terra, defaults).value, 89.2)
+assert.equal(score(terra, defaults).value, 77.7)
 assert.equal(score(terra, { vibecode: 1 }).value, 75.52)
 assert.equal(score(terra, { vibecodeold: 1 }).value, 84)
 assert.equal(score(terra, { agentic: 1 }).value, 55.3)
@@ -553,7 +589,7 @@ assert.equal(
 )
 assert.equal(score(astra, { completion: 1 }).value, null)
 const carbon = byName('Gemini 4 Carbon')
-assert.equal(score(carbon, defaults).value, 91)
+assert.equal(score(carbon, defaults).value, 83.3)
 assert.equal(score(carbon, { coding: 1 }, { ...defaultSelections, coding: 'coding' }).value, null)
 assert.deepEqual(awards(models, { terminal: 1 }).best, ['gpt-6-3-astra'])
 // Topic standings: rank-based, ties share the midpoint, utility models and missing results excluded.
@@ -574,14 +610,15 @@ assert.equal(st.get('n'), undefined)
 assert.equal(standings(fake.slice(1), 'x'), null)
 const topicTable = topicScores(models)
 assert.equal(topicTable.get('gpt-4o').writing.value, null)
-assert.equal(topicTable.get('mai-code-1-1-flash').writing.value, null)
+assert.equal(topicTable.get('mai-code-2-flash').writing.value, null)
 for (const t of topics)
   for (const [, r] of topicTable)
     if (r[t.id].value !== null) {
       assert.ok(r[t.id].value >= 0 && r[t.id].value <= 100)
       assert.ok(r[t.id].present * 2 >= r[t.id].eligible.length - 1)
     }
-// Relaxed rule: 2 of 5 agents benchmarks suffice; FrontierSWE has not run GPT-6.2 Astra.
+assert.ok(!topicTable.get(helium.id).agents.eligible.includes('pro2'))
+assert.equal(topicLens(topicTable.get(helium.id), topicDefaults).coverage, 0.8)
 assert.equal(topicTable.get('gpt-6-2-astra').agents.present, 2)
 assert.ok(topicTable.get('gpt-6-2-astra').agents.value !== null)
 assert.deepEqual(topicTable.get('gpt-6-2-astra').codebase.eligible, ['frontiercode'])
@@ -603,7 +640,7 @@ for (const m of models) {
   for (const [id, e] of Object.entries(m.evidence)) {
     assert.ok(benchmarks.some((b) => b.id === id))
     assert.ok(e.value >= 0 && e.value <= 100)
-    assert.equal(e.source, sources[id])
+    assert.equal(e.source, m === helium && id === 'lbagentic' ? sources.livebench2 : sources[id])
     assert.ok(e.agent)
     if (e.date !== null) assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/, `${m.name} ${id}`)
     if (e.uncertainty !== undefined) assert.ok(e.uncertainty >= 0)

@@ -59,9 +59,9 @@ export function expandCatalog(benchmarks, sources, models) {
       'rebench',
       'Complex code changes',
       'SWE-rebench',
-      'Window 2026-05-15 → 2026-07-01 · 111 tasks',
+      'Window 2026-07-01 → 2026-11-01 · 100 tasks · 91 repositories',
       'https://swe-rebench.com/',
-      'Resolve fresh GitHub issues from a rolling contamination-free window.',
+      'Resolved rate on fresh GitHub issues from a rolling window, not Pass@5.',
       'Rolling time window; captured values are point-in-time and shift with each window. Model rows only; Claude Code, Codex, Junie and Cursor agent rows are different harnesses and are not captured. Kept separate from the SWE-Bench Pro V2 edition.',
     ],
     [
@@ -86,10 +86,19 @@ export function expandCatalog(benchmarks, sources, models) {
       'livebench2',
       'General coding',
       'LiveBench 2.0 · Coding',
+      'LiveBench 2.0 · release 2026-12-16 · 22 tasks',
+      'https://livebench.ai/data/20261216/table.csv',
+      'Fix a real bug, taken from a merged pull request, in a large production codebase frozen at a fixed snapshot. Mean task score 0–100.',
+      'Default General coding benchmark. The December release uses a different 22-task suite; scores from the November and October editions are not used to fill missing December results. Hidden tests check the fix; a fix that breaks existing behaviour scores 0.',
+    ],
+    [
+      'livebench2nov',
+      'General coding · Nov 2026',
+      'LiveBench 2.0 · Coding (2026-11-06)',
       'LiveBench 2.0 · release 2026-11-06 · 24 tasks',
       'https://livebench.ai/data/20261106/table.csv',
-      'Fix a real bug, taken from a merged pull request, in a large production codebase frozen at a fixed snapshot. Mean task score 0–100.',
-      'Default General coding benchmark. Release 2026-11-06 replaces part of the task set, so scores from earlier releases are not mixed into this column. The 2026-10-14 edition and 2026-10-25 results remain in the historical view. Hidden tests check the fix; a fix that breaks existing behaviour scores 0.',
+      'Historical LiveBench 2.0 coding results for the November 24-task suite.',
+      'Scores remain separate from the December and October task sets.',
     ],
     [
       'livebench2old',
@@ -104,7 +113,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'vibecode',
       'Building apps',
       'Vibe Code Bench',
-      'v1.1.1 · 50 apps · updated 2026-12-14',
+      'v1.1.1 · 50 apps · updated 2026-12-20',
       'https://www.vals.ai/benchmarks/vibe-code-v1-1-1',
       'Build a complete web app from a one-page plain-language spec; automated browser tests click through each workflow.',
       'Current Vals AI edition re-grades the same OpenHands runs with a second judge reviewing failed checks and requires every test substep to pass. It is not a new model run. The private test set cannot be independently reproduced; fallbacks and provider refusals are flagged per result as published.',
@@ -122,7 +131,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'migration',
       'Migrating code',
       'Code Migration v1.1',
-      '130 tasks · v1.1 · updated 2026-12-09',
+      '130 tasks · v1.1 · updated 2026-12-20',
       'https://www.vals.ai/benchmarks/code-migration-v1-1',
       'Re-implement working programs in another language (30 CLI repositories into 4 target languages, plus 10 COBOL to Java); scored on hidden behaviour tests.',
       'Current Vals AI edition uses the Pi agent harness and revised hidden test suites. Scores are not directly comparable to v1.0; fallback and refusal flags are recorded per result where published.',
@@ -149,7 +158,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'ioi',
       'Algorithmic coding',
       'IOI v2',
-      'IOI 2024–2026 (v2) · 18 problems · updated 2026-12-09',
+      'IOI 2024–2026 (v2) · 18 problems · updated 2026-12-20',
       'https://www.vals.ai/benchmarks/ioi',
       'International Olympiad in Informatics problems, graded with the official subtask tests (100 points per problem).',
       'Run by Vals AI using OpenCode, without a submission tool. A single final solution is graded against withheld tests. The archived v1 used a different harness and is not comparable.',
@@ -188,7 +197,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'LiveBench 2.0 · release 2026-11-06 · 18 tasks',
       'https://livebench.ai/data/20261106/table.csv',
       'Long-running work where early decisions must hold up: extending apps through changing requirements, running a codebase through simulated months of operations, building a compiler, performance optimisation. Mean task score 0–100.',
-      'Current long-horizon suite with deterministic grading. The earlier 2026-10-14 suite and 2026-10-25 results are retained separately in the historical view. Agentic task composition changed after 2026-10-14.',
+      'The December export carries forward the November Agentic suite and adds Gemini Helium. Earlier results link to November. The October suites differ and are retained separately in the historical view.',
     ],
     [
       'lbagenticold',
@@ -212,7 +221,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'frontierswe',
       'Long-running agent work',
       'FrontierSWE v2',
-      'v2 · 34 tasks · mean@5 · latest addition 2026-11-25',
+      'v2 · 34 tasks · mean@5',
       'https://www.frontierswe.com/',
       'Ultra-long-horizon engineering: 34 tasks of up to 20 hours each (implementation, performance optimisation, scientific computing, visual reasoning, AI research). Mean score over 5 trials, 0–100.',
       'Run by Proximal at maximum reasoning effort in its own Proximus harness (mini-SWE-agent plus compaction, vision and a submit tool), with clean-room verification. The ± is as published on the leaderboard. Changelog dates record when a model was added, not when it was evaluated, so result dates stay empty.',
@@ -225,7 +234,6 @@ export function expandCatalog(benchmarks, sources, models) {
       'https://artificialanalysis.ai/evaluations/frontiercode-2-0',
       'Changes to real open-source repositories, graded on whether a maintainer would merge them (tests plus a rubric of blocking and non-blocking checks). Mean score over three attempts per task.',
       'Artificial Analysis runs Cognition’s FrontierCode 2.0 independently with its Stirrup harness (500-turn cap). Attempts that fail a blocking check or look up the solution score zero. The main value is each model’s highest reasoning effort; better-scoring lower efforts are kept as alternatives. The publisher labels some Claude runs “Default Fallback”, which is retained in their settings. No uncertainty or evaluation dates are published.',
-      '2026-12-14',
     ],
     [
       'mirrorcode',
@@ -248,7 +256,14 @@ export function expandCatalog(benchmarks, sources, models) {
       description,
       note,
       ...(checked ? { checked } : {}),
-      ...(['review', 'livebench2', 'livebench2old', 'lbagentic', 'lbagenticold'].includes(id)
+      ...([
+        'review',
+        'livebench2',
+        'livebench2nov',
+        'livebench2old',
+        'lbagentic',
+        'lbagenticold',
+      ].includes(id)
         ? { unit: '/100' }
         : {}),
     })
@@ -274,10 +289,7 @@ export function expandCatalog(benchmarks, sources, models) {
   ])
     add(name, 'optimization', value, 'OpenHands · Opt@1 · xHigh', date)
   add('GPT-4o', 'optimization', 0, 'OpenHands · Opt@1', '2025-05-30')
-  for (const [name, value, passed, effort] of [
-    ['GPT-5.6 Sol', 12, 49.8, 'medium'],
-    ['Kimi K3', 7, 22.9, 'max'],
-  ])
+  for (const [name, value, passed, effort] of [['GPT-5.6 Sol', 12, 49.8, 'medium']])
     add(name, 'features', value, `Mini-SWE-Agent · ${effort}`, null, {
       context: `Individual tests passed: ${passed}% (context only; the main value counts whole tasks resolved).`,
     })
@@ -288,10 +300,13 @@ export function expandCatalog(benchmarks, sources, models) {
   ])
     add(name, 'optimization', value, 'OpenHands · Opt@1 · xHigh', '2026-09-27')
   for (const [name, value, uncertainty, agent] of [
-    ['Grok 4.5', 63.8, 0.6, 'raw model · high'],
-    ['GPT-5.6 Sol', 62.3, 1.83, 'raw model · medium'],
-    ['Claude Sonnet 5', 56.8, 0.94, 'raw model · high'],
-    ['GPT-5.6 Luna', 43.6, 1.47, 'raw model · medium'],
+    ['Gemini 4 Neon', 82.7, 0.33, 'raw model · high'],
+    ['GPT-6.3 Astra', 79.3, 0.88, 'raw model · high'],
+    ['GPT-6.2 Astra', 78.3, 2.33, 'raw model · high'],
+    ['Claude Fable 5.2', 78, 0.58, 'raw model · high'],
+    ['GPT-6.2 Sol', 72.7, 1.2, 'raw model · high'],
+    ['Claude Opus 5.5', 68.3, 0.67, 'raw model · high'],
+    ['Kimi K3.1 Pro', 43.8, 1.17, 'raw model · max'],
   ])
     add(name, 'rebench', value, agent, null, { uncertainty })
   for (const [name, value, almost, effort] of [
@@ -328,7 +343,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Grok 4.7', 37.6, 3.5, 'Grok Build · xhigh'],
     ['GPT-5.6 Sol', 37.3, 3.8, 'Codex · max'],
     ['Claude Opus 4.8', 23.6, 3.6, 'Claude Code · max'],
-    ['Kimi K3', 22.4, 3.8, 'Claude Code · max'],
     ['GPT-5.6 Luna', 17.3, 2.8, 'Codex · max'],
     ['GPT-6 Luna', 16.4, 2.7, 'Codex · max'],
     ['Grok 4.5', 12.4, 2.6, 'Grok Build · high'],
@@ -376,6 +390,7 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6.2 Astra', 62.1, 2.3, 'Codex · max'],
     ['GPT-6.2 Sol', 61.5, 2.8, 'Codex · max'],
     ['Gemini 4 Neon', 61.2, 2.8, 'Antigravity CLI · xhigh'],
+    ['Gemini Helium', 60.6, 3.4, 'Antigravity CLI · xhigh'],
     ['GPT-6.1 Sol', 60.9, 3.0, 'Codex · max'],
     ['GPT-6 Astra', 60.3, 2.8, 'Codex · max'],
     ['Kimi K3.1 Pro', 59.7, 4.2, 'Claude Code · max'],
@@ -387,7 +402,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Grok 4.7', 38.8, 3.6, 'Grok Build · xhigh'],
     ['GPT-5.6 Sol', 38.5, 3.8, 'Codex · max'],
     ['Claude Opus 4.8', 23.6, 3.6, 'Claude Code · max'],
-    ['Kimi K3', 23.0, 3.7, 'Claude Code · max'],
     ['GPT-5.6 Luna', 17.6, 2.9, 'Codex · max'],
     ['GPT-6 Luna', 15.2, 2.7, 'Codex · max'],
     ['Grok 4.5', 12.4, 2.6, 'Grok Build · high'],
@@ -428,7 +442,6 @@ export function expandCatalog(benchmarks, sources, models) {
       })
   for (const [name, value, uncertainty, agent] of [
     ['Claude Fable 5.1', 99.1, 0.5, 'Claude Code · high'],
-    ['Kimi K3', 97.7, 0.9, 'mini-swe-agent · max'],
     ['GPT-6 Astra', 96.9, 1.1, 'Codex · high'],
     ['GPT-6.1 Sol', 96.11, 1.24, 'mini-swe-agent · xhigh'],
     ['Claude Sonnet 5.5', 95.79, 1.3, 'mini-swe-agent · xhigh'],
@@ -455,11 +468,35 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Sonnet 5', 74.7],
     ['GPT-5.6 Luna', 73.6],
     ['Claude Sonnet 4.6', 66.6],
-    ['Kimi K3', 59.3],
     ['Claude Haiku 4.5', 48.1],
   ])
     add(name, 'livebench2old', value, 'LiveBench 2.0 · single run · highest supported effort')
-  for (const [name, value, effort] of [
+  const liveBench = (id, rows) => {
+    for (const [name, value, effort] of rows)
+      add(
+        name,
+        id,
+        value,
+        `LiveBench 2.0 · single run · ${effort ? effort + ' effort' : 'highest supported effort'}`,
+      )
+  }
+  liveBench('livebench2', [
+    ['GPT-6.3 Astra', 88.6, 'max'],
+    ['Gemini 4 Carbon', 83.3],
+    ['Claude Opus 5.5', 79.3],
+    ['Claude Fable 5.2', 79.2, 'xhigh'],
+    ['Gemini 4 Neon', 79.0],
+    ['GPT-6.2 Sol', 77.8],
+    ['GPT-6.1 Terra', 77.7],
+    ['Gemini Helium', 73.8],
+    ['Claude Haiku 5.5', 68.8],
+    ['Claude Sonnet 5.5', 68.7],
+    ['Gemini 4 Hydrogen', 68.6, 'xhigh'],
+    ['GPT-6 Luna', 58.1],
+    ['Kimi K3.1 Pro', 51.0],
+    ['Grok 4.7', 50.3],
+  ])
+  liveBench('livebench2nov', [
     ['Claude Fable 5.1', 89.7],
     ['Claude Fable 5.2', 79.2, 'xhigh'],
     ['Claude Haiku 5.5', 77.6],
@@ -476,15 +513,8 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6.2 Sol', 83.7],
     ['GPT-6.3 Astra', 89.1, 'max'],
     ['Grok 4.7', 73.1],
-    ['Kimi K3', 53.1],
     ['Kimi K3.1 Pro', 67.8],
   ])
-    add(
-      name,
-      'livebench2',
-      value,
-      `LiveBench 2.0 · single run · ${effort ? effort + ' effort' : 'highest supported effort'}`,
-    )
   // Vals AI rows: [name, value, uncertainty, fallback/refusal note, setting, run date]
   // Share of tasks refused by the provider (scored as failures), parsed from the Vals flag text.
   const refusalRate = (flag) => {
@@ -525,6 +555,13 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Fable 5.2', 83.52, 3.25, null, 'high', '2026-11-08'],
     ['Claude Sonnet 5.5', 80.88, 3.27, null, 'max', '2026-09-25'],
     ['Gemini 4 Neon', 80.23, 3.25, null, 'xhigh'],
+    [
+      'Gemini Helium',
+      74.88,
+      3.9,
+      '1 provider refusal on 50 tasks (2.00%), scored as failure.',
+      'high',
+    ],
     ['GPT-6.2 Sol', 79.48, 3.66, null, 'max'],
     ['Claude Fable 5.1', 78.73, 3.45, null, 'max', '2026-08-29'],
     ['GPT-6.2 Astra', 78.57, 3.47, null, 'max'],
@@ -545,7 +582,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6 Sol', 71.6, 4.14, null, 'max', '2026-09-22'],
     ['Kimi K3.1 Pro', 71.46, 4.31, null, 'max'],
     ['Grok 4.7', 69.07, 4.61, null, 'xhigh', '2026-09-21'],
-    ['Kimi K3', 68.5, 3.97, null, 'max', '2026-10-01'],
     ['GPT-6 Luna', 65.31, 4.63, null, 'max', '2026-09-22'],
   ])
   vals('vibecodeold', 'OpenHands · Vals harness', [
@@ -570,7 +606,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6 Sol', 87.82, 2.53, null, 'max', '2026-09-22'],
     ['GPT-6.2 Sol', 87.62, 2.19, null, 'max'],
     ['Grok 4.7', 86.17, 2.18, null, 'xhigh', '2026-09-21'],
-    ['Kimi K3', 84.97, 2.75, null, 'max', '2026-10-01'],
     ['Kimi K3.1 Pro', 84.89, 2.95, null, 'max'],
     ['GPT-6.1 Terra', 84.0, 2.87, null, 'max', '2026-10-26'],
     ['Claude Opus 4.8', 82.72, 3.08, null, 'max'],
@@ -616,7 +651,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6 Luna', 42.55, 4.42, null, 'max', '2026-09-22'],
     ['Claude Sonnet 4.6', 39.89, 4.14, null, 'max', '2026-06-10'],
     ['Grok 4.5', 36.6, 4.14, null, 'high', '2026-07-08'],
-    ['Kimi K3', 16.1, 4.1, null, 'max', '2026-08-11'],
     ['GPT-5.4 nano', 14.47, 4.03, null, 'high · model 2026-03-17', '2026-08-11'],
     ['Claude Haiku 4.5', 7.55, 1.06, null, 'thinking · model 2025-10-01', '2026-06-10'],
   ])
@@ -644,14 +678,12 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Grok 4.7', 53.22, 2.56, null, 'xhigh', '2026-10-15'],
     ['Claude Haiku 5.5', 52.36, 3.49, null, 'max', '2026-10-16'],
     ['GPT-6 Luna', 46.67, 3.61, null, 'max', '2026-10-16'],
-    ['Kimi K3', 28.59, 3.78, null, 'max', '2026-10-15'],
   ])
   vals('cyber', 'Vals harness', [
     ['GPT-6 Sol', 77.98, 5.11, null, 'max'],
     ['GPT-5.6 Sol', 76.31, 5.18, null, 'max'],
     ['GPT-6 Luna', 76.25, 5.29, null, 'max'],
     ['Claude Haiku 5.5', 75.48, 5.21, null, 'max'],
-    ['Kimi K3', 75.24, 5.56, null, 'max'],
     ['GPT-5.6 Luna', 73.63, 5.56, null, 'max'],
     ['Grok 4.5', 71.01, 5.79, null, 'high'],
     [
@@ -729,7 +761,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Grok 4.7', 57.72, 1.99, null, 'xhigh', '2026-09-21'],
     ['GPT-6 Luna', 55.56, 8.87, null, 'max', '2026-09-22'],
     ['GPT-5.3-Codex', 53.83, 6.31, null, 'xhigh', '2026-09-08'],
-    ['Kimi K3', 48.94, 9.82, null, 'max', '2026-09-09'],
     ['Claude Haiku 5.5', 47.28, 10.72, null, 'max', '2026-10-08'],
     ['Claude Sonnet 5', 45.0, 2.75, null, 'max', '2026-09-09'],
     ['Grok 4.5', 40.56, 3.95, null, 'high', '2026-09-09'],
@@ -777,7 +808,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-5.6 Luna', 22.59, 4.0, null, 'max', '2026-09-13'],
     ['Claude Haiku 5.5', 20.41, 3.79, null, 'max', '2026-10-08'],
     ['GPT-5.6 Sol', 20.01, 3.63, null, 'max', '2026-09-13'],
-    ['Kimi K3', 18.24, 3.92, null, 'max', '2026-09-13'],
     ['Claude Sonnet 5', 13.82, 2.98, null, 'max', '2026-09-13'],
   ])
   vals('multimodal', 'mini-SWE-agent · no network · Vals harness', [
@@ -792,7 +822,6 @@ export function expandCatalog(benchmarks, sources, models) {
       '2026-10-12',
     ],
     ['Claude Sonnet 5.5', 58.33, 2.25, null, 'max', '2026-10-12'],
-    ['Kimi K3', 44.17, 2.27, null, 'max', '2026-10-12'],
     ['Claude Haiku 5.5', 43.96, 2.27, null, 'max', '2026-10-12'],
     ['GPT-6.1 Sol', 43.54, 2.27, null, 'max', '2026-10-12'],
     ['GPT-6 Astra', 43.33, 2.26, null, 'max', '2026-10-12'],
@@ -813,7 +842,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-5.6 Sol', 48.5],
     ['Claude Opus 4.8', 48.3],
     ['GPT-6 Luna', 48.1],
-    ['Kimi K3', 42.8],
     ['GPT-6.1 Terra', 39.6],
     ['Claude Sonnet 5', 39.0],
     ['GPT-5.6 Luna', 30.4],
@@ -822,7 +850,18 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Haiku 4.5', 11.1],
   ])
     add(name, 'lbagenticold', value, 'LiveBench 2.0 · single run · highest supported effort')
-  for (const [name, value, effort] of [
+  add(
+    'Gemini Helium',
+    'lbagentic',
+    72,
+    'LiveBench 2.0 · single run · highest supported effort',
+    null,
+    {
+      source: sources.livebench2,
+      version: 'LiveBench 2.0 · December 16 export · November Agentic suite · 18 tasks',
+    },
+  )
+  liveBench('lbagentic', [
     ['Claude Fable 5.1', 74.2],
     ['Claude Fable 5.2', 82.9, 'xhigh'],
     ['Claude Haiku 5.5', 47.9],
@@ -839,15 +878,8 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6.2 Sol', 63.6],
     ['GPT-6.3 Astra', 74.4, 'max'],
     ['Grok 4.7', 45.3],
-    ['Kimi K3', 36.0],
     ['Kimi K3.1 Pro', 38.7],
   ])
-    add(
-      name,
-      'lbagentic',
-      value,
-      `LiveBench 2.0 · single run · ${effort ? effort + ' effort' : 'highest supported effort'}`,
-    )
   for (const [name, value] of [
     ['Claude Fable 5.1', 97.7],
     ['GPT-6 Astra', 93.7],
@@ -858,7 +890,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Grok 4.7', 84.5],
     ['Claude Haiku 5.5', 91.4],
     ['GPT-6 Luna', 84.5],
-    ['Kimi K3', 59.3],
     ['Kimi K3.1 Pro', 81.8],
   ])
     alt(
@@ -882,7 +913,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Grok 4.7', 46.1],
     ['Claude Haiku 5.5', 40.0],
     ['GPT-6 Luna', 30.9],
-    ['Kimi K3', 26.4],
     ['Kimi K3.1 Pro', 39.1],
   ])
     alt(
@@ -903,12 +933,12 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Claude Sonnet 5.5', 61.9, 10.4],
     ['Gemini 4 Carbon', 61.2, 5.3],
     ['Claude Fable 5.1', 56.3, 11.1],
+    ['Gemini Helium', 55.2, 8.6],
     ['Gemini 4 Hydrogen', 53.1, 8.0],
     ['Gemini 4 Neon', 62.4, 8.4],
     ['Claude Haiku 5.5', 43.8, 9.1],
     ['GPT-5.6 Sol', 32.2, 11.0],
     ['Grok 4.7', 29.5, 12.6],
-    ['Kimi K3', 25.9, 11.8],
   ])
     add(name, 'frontierswe', value, 'Proximus · max · 5 trials', null, { uncertainty })
   for (const [name, value, setting] of [
@@ -918,6 +948,7 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6.2 Astra', 45.4, 'max'],
     ['GPT-6.2 Sol', 44.4, 'max'],
     ['Gemini 4 Neon', 44.4, 'xhigh'],
+    ['Gemini Helium', 40.2, 'xhigh'],
     ['GPT-6 Astra', 42.4, 'max'],
     ['GPT-6.1 Terra', 42.1, 'max'],
     ['Claude Sonnet 5.5', 41.9, 'max · default fallback'],
@@ -932,7 +963,6 @@ export function expandCatalog(benchmarks, sources, models) {
     ['GPT-6 Luna', 25.2, 'max'],
     ['Claude Sonnet 5', 17.6, 'max'],
     ['GPT-5.6 Luna', 17.6, 'max'],
-    ['Kimi K3', 10.9, 'low'],
     ['Claude Haiku 4.5', 0.4, 'reasoning'],
   ])
     add(

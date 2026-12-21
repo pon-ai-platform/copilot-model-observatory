@@ -1,5 +1,5 @@
 import { expandCatalog } from './expanded.js'
-export const checked = '2026-12-16'
+export const checked = '2026-12-21'
 // Release stamp: set by `node release.mjs` — the date-time this exact commit was published.
 export const released = '2026-12-14T08:30:23Z'
 export const sources = {
@@ -107,11 +107,10 @@ const rows = [
   ['Claude Fable 5.2', 'Anthropic', 8, 0.2, 10, 40],
   ['Gemini 4 Carbon', 'Google', 4, 0.2, null, 20],
   ['Gemini 4 Hydrogen', 'Google', 1.5, 0.075, null, 7.5],
+  ['Gemini Helium', 'Google', 1.5, 0.075, null, 7.5],
   ['Gemini 4 Neon', 'Google', 3, 0.15, null, 15],
-  ['MAI-Code-1.1-Flash', 'Microsoft', 0.2, 0.02, null, 1.2],
   ['MAI Code 2', 'Microsoft', 0.5, 0.025, null, 2.5],
   ['MAI Code 2 Flash', 'Microsoft', 0.05, 0.005, null, 0.25],
-  ['Kimi K3', 'Moonshot AI', 3, 0.3, null, 15],
   ['Kimi K3.1 Pro', 'Moonshot AI', 2, 0.2, null, 10],
   ['Grok 4.5', 'xAI', 2, 0.5, null, 6, 200, 4, 1, null, 12],
   ['Grok 4.7', 'xAI', 2, 0.5, null, 6, 200, 4, 1, null, 12],
@@ -146,7 +145,6 @@ for (const [name, value, setting] of [
   ['GPT-6 Sol', 81.8, 'Max Effort'],
   ['GPT-6.1 Sol', 80.4, 'Max Effort'],
   ['Claude Sonnet 5', 80.7, 'xHigh Effort'],
-  ['Kimi K3', 81.4, 'not specified'],
   ['GPT-6 Luna', 79, 'Max Effort'],
   ['Claude Sonnet 4.6', 79.3, 'Thinking Medium Effort'],
   ['Claude Haiku 5.5', 76.4, 'xHigh Effort'],
@@ -283,14 +281,13 @@ for (const m of models) {
     m.notes.push(
       'GitHub deprecated this model on December 14, 2026; it remains available to individual subscribers on annual Copilot plans.',
     )
-  if (m.name === 'Kimi K3') m.notes.push('GitHub moved its deprecation date to December 18, 2026.')
+  if (m.name === 'Gemini Helium')
+    m.notes.push(
+      'Generally available in Copilot’s Versatile category at the same rates as Gemini 4 Hydrogen.',
+    )
   if (m.name === 'Kimi K3.1 Pro')
     m.notes.push(
       'Generally available in Copilot’s Powerful category since December 15, 2026, hosted by GitHub on Fireworks AI. Rolling out to Pro, Pro+, Max, Business and Enterprise on usage-based billing; off by default for Business and Enterprise. Annual plans still using premium requests are excluded.',
-    )
-  if (m.name === 'MAI-Code-1.1-Flash')
-    m.notes.push(
-      'GitHub announced December 18, 2026 as the deprecation date; suggested alternative: MAI Code 2 Flash.',
     )
   if (m.provider === 'Microsoft')
     m.notes.push(

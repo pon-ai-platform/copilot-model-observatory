@@ -120,6 +120,7 @@ const views = {
   issues: ['terminal41', 'lbagentic', 'frontierswe', 'pro2', 'multimodal', 'verified', 'rebench'],
   history: [
     'coding',
+    'livebench2nov',
     'livebench2old',
     'lbagenticold',
     'terminal',
@@ -333,7 +334,7 @@ function topicDetails(modelId, topicId) {
         : p
           ? `Rank ${p.rank} of ${p.n} · standing ${p.standing.toFixed(0)}/100`
           : 'No result for this model.'
-      return `<article class="evidence"><div class="evidence-head"><strong>${b.name}</strong><span class="number">${e ? e.value.toFixed(2) + (b.unit || '%') : '—'}</span></div><p>${status}</p>${refusalNote(e) ? `<p class="notes">⚠ ${refusalNote(e)}.</p>` : ''}${e ? `<p>${escape(e.agent)}${e.uncertainty != null ? ` · published uncertainty ±${e.uncertainty.toFixed(2)} points` : ''}</p>${e.context ? `<p>${escape(e.context)}</p>` : ''}` : ''}<p>${b.version}</p><a href="${sources[id]}" target="_blank" rel="noopener">Original result & methodology ↗</a></article>`
+      return `<article class="evidence"><div class="evidence-head"><strong>${b.name}</strong><span class="number">${e ? e.value.toFixed(2) + (b.unit || '%') : '—'}</span></div><p>${status}</p>${refusalNote(e) ? `<p class="notes">⚠ ${refusalNote(e)}.</p>` : ''}${e ? `<p>${escape(e.agent)}${e.uncertainty != null ? ` · published uncertainty ±${e.uncertainty.toFixed(2)} points` : ''}</p>${e.context ? `<p>${escape(e.context)}</p>` : ''}` : ''}<p>${escape(e?.version ?? b.version)}</p><a href="${e?.source ?? sources[id]}" target="_blank" rel="noopener">Original result & methodology ↗</a></article>`
     })
     .join('')
   $('detailBody').innerHTML =

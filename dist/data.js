@@ -1,7 +1,7 @@
 import { expandCatalog } from './expanded.js'
 export const checked = '2026-12-22'
 // Release stamp: set by `node release.mjs` — the date-time this exact commit was published.
-export const released = '2026-12-21T09:15:25Z'
+export const released = '2026-12-22T10:54:31Z'
 export const sources = {
   coding: 'https://livebench.ai/v1/',
   availability: 'https://docs.github.com/en/copilot/reference/ai-models/supported-models',

@@ -61,8 +61,8 @@ export function expandCatalog(benchmarks, sources, models) {
       'SWE-rebench',
       'Window 2026-07-01 → 2026-11-01 · 100 tasks · 91 repositories',
       'https://swe-rebench.com/',
-      'Resolved rate on fresh GitHub issues from a rolling window, not Pass@5.',
-      'Rolling time window; captured values are point-in-time and shift with each window. Model rows only; Claude Code, Codex, Junie and Cursor agent rows are different harnesses and are not captured. Kept separate from the SWE-Bench Pro V2 edition.',
+      'Percentage of GitHub issues resolved in the selected window. Uses Resolved Rate, not Pass@3.',
+      'The publisher expects this to be the final leaderboard update. Only model rows count. Agent submissions use different harnesses, and results from other windows are not comparable.',
     ],
     [
       'program',
@@ -72,6 +72,15 @@ export function expandCatalog(benchmarks, sources, models) {
       'https://programbench.com/',
       'Re-implement a program from its compiled binary and docs; every behavioral test must pass.',
       'Common mini-SWE-agent scaffold, no internet and no decompilation. Extremely hard: the best catalog model resolves 18.5%. Almost-resolved rates are captured in details. Agent-based fuzzing generates the test suite.',
+    ],
+    [
+      'longtail',
+      'Multilingual fixes',
+      'LongTail-SWE',
+      'v1.2 · 202 tasks · 129 repositories · 13 languages',
+      'https://longtail-swe.com/',
+      'Fix real GitHub issues in 13 languages underrepresented in coding benchmarks, including Kotlin, Swift, Julia and Haskell.',
+      'Pass@1 is the mean over three attempts per task in the same SWE-agent-like setup. The published ± is the run-level standard error. This is a separate dataset from SWE-rebench and SWE-bench Multilingual.',
     ],
     [
       'multilingual',
@@ -239,7 +248,7 @@ export function expandCatalog(benchmarks, sources, models) {
       'mirrorcode',
       'Building programs',
       'MirrorCode',
-      'ML · +Private · 2L · 30 tasks · updated 2026-11-27',
+      'ML · +Private · 2L · 30 tasks',
       'https://epoch.ai/benchmarks/mirrorcode',
       'Reimplement an entire command-line program (Unix utilities, interpreters, compression, cryptography…) without its source code, using only a black-box binary and docs. A task counts only when every end-to-end test passes, including held-out tests.',
       'Run by Epoch AI (co-developed with METR) in an Inspect ReAct scaffold without internet: 15 Medium/Large programs, each in Go and Ada, 3 runs per task, 10B tokens and 7 days per attempt. Score = average rate of 100% solves; ± is the published standard error. The main value is each model’s highest reasoning effort. No per-result evaluation dates are shown.',
@@ -283,6 +292,16 @@ export function expandCatalog(benchmarks, sources, models) {
     })
   }
   add('Claude Haiku 4.5', 'multilingual', 64.7, 'mini-SWE-agent 2.0.0a0', '2026-02-13')
+  for (const [name, value, uncertainty, effort] of [
+    ['Claude Opus 5.5', 82, 1.2, 'high'],
+    ['GPT-6.1 Sol', 81.8, 0.7, 'high'],
+    ['Kimi K3.1 Pro', 77.2, 1.5, 'max'],
+    ['GPT-5.6 Sol', 76.2, 1.3, 'high'],
+    ['GPT-5.6 Luna', 71.8, 0.6, 'xhigh'],
+  ])
+    add(name, 'longtail', value, `SWE-agent-like · ${effort} · 1M context · Pass@1`, null, {
+      uncertainty,
+    })
   for (const [name, value, date] of [
     ['Claude Opus 4.8', 47.1, '2026-07-12'],
     ['Claude Sonnet 5', 37.3, '2026-07-12'],
@@ -1022,16 +1041,22 @@ export function expandCatalog(benchmarks, sources, models) {
     ['Gemini 4 Neon', 61.1, 11.8, 'xhigh'],
     ['GPT-6.1 Sol', 61.1, 11.3, 'max'],
     ['GPT-6 Astra', 60.0, 11.8, 'max'],
+    ['Gemini 4 Hydrogen', 58.9, 11.5, 'xhigh'],
+    ['GPT-5.6 Sol', 55.6, 11.0, 'max'],
     ['Grok 4.7', 54.4, 11.4, 'xhigh'],
     ['GPT-6 Sol', 48.9, 11.2, 'max'],
     ['Kimi K3.1 Pro', 43.3, 10.4, 'max'],
     ['Grok 4.5', 32.2, 10.7, 'high'],
     ['GPT-6 Luna', 26.7, 9.0, 'max'],
     ['GPT-5.6 Luna', 21.1, 9.8, 'max'],
-    ['GPT-5.6 Sol', 20.0, 9.2, 'high'],
   ])
-    add(name, 'mirrorcode', value, `Inspect ReAct · ${effort} · 3 runs`, null, {
-      uncertainty,
-      ...(name === 'GPT-5.6 Sol' ? { context: 'Only the high-effort setting has been run.' } : {}),
-    })
+    add(name, 'mirrorcode', value, `Inspect ReAct · ${effort} · 3 runs`, null, { uncertainty })
+  alt(
+    'GPT-5.6 Sol',
+    'mirrorcode',
+    20,
+    9.2,
+    'Inspect ReAct · high · 3 runs',
+    'Lower reasoning effort than the primary max run.',
+  )
 }

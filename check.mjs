@@ -7,6 +7,7 @@ import {
   validWeights,
   capabilities,
   defaultSelections,
+  validSelections,
   migratePreferences,
   awards,
   topics,
@@ -51,7 +52,27 @@ assert.equal(
   false,
 )
 assert.equal(models.length, 36)
-assert.equal(benchmarks.length, 34)
+assert.equal(benchmarks.length, 35)
+assert.equal(models.filter((model) => model.evidence.longtail).length, 5)
+assert.equal(defaultSelections.verified, 'multimodal')
+const longtailSelection = { ...defaultSelections, verified: 'longtail' }
+assert.ok(validSelections(longtailSelection))
+assert.equal(
+  score(
+    models.find((model) => model.name === 'Claude Opus 5.5'),
+    { verified: 1 },
+    longtailSelection,
+  ).value,
+  82,
+)
+assert.equal(
+  score(
+    models.find((model) => model.name === 'Claude Opus 5.6'),
+    { verified: 1 },
+    longtailSelection,
+  ).value,
+  null,
+)
 assert.equal(new Set(benchmarks.map((b) => b.id)).size, benchmarks.length)
 assert.equal(models.filter((m) => m.evidence.vibecode).length, 21)
 assert.equal(models.filter((m) => m.evidence.vibecodeold).length, 26)
@@ -84,7 +105,7 @@ assert.deepEqual(
   ],
 )
 assert.equal(models.filter((m) => m.evidence.frontiercode).length, 24)
-assert.equal(models.filter((m) => m.evidence.mirrorcode).length, 20)
+assert.equal(models.filter((m) => m.evidence.mirrorcode).length, 21)
 for (const benchmark of benchmarks.filter((b) => b.checked)) {
   assert.match(benchmark.checked, /^\d{4}-\d{2}-\d{2}$/, benchmark.id)
   assert.ok(benchmark.checked <= checked, benchmark.id)
@@ -294,6 +315,14 @@ assert.deepEqual(byName('Claude Fable 5.2').evidence.mirrorcode, {
 assert.equal(byName('GPT-6.2 Sol').evidence.mirrorcode.value, 70)
 assert.equal(byName('GPT-6.2 Sol').evidence.mirrorcode.uncertainty, 11.1)
 assert.equal(byName('GPT-6.2 Sol').evidence.mirrorcode.date, null)
+const sol56 = byName('GPT-5.6 Sol')
+assert.equal(sol56.evidence.mirrorcode.value, 55.6)
+assert.equal(sol56.evidence.mirrorcode.uncertainty, 11)
+assert.ok(
+  sol56.alternatives.some(
+    (run) => run.benchmark === 'mirrorcode' && run.value === 20 && run.agent.includes('high'),
+  ),
+)
 for (const [name, value] of [
   ['Claude Opus 5.5', 46.9],
   ['GPT-6.1 Terra', 42.1],
@@ -416,6 +445,8 @@ assert.deepEqual(byName('Gemini 4 Hydrogen').price, {
   output: 7.5,
 })
 assert.equal(byName('Gemini 4 Hydrogen').evidence.vibecode.value, 76.16)
+assert.equal(byName('Gemini 4 Hydrogen').evidence.mirrorcode.value, 58.9)
+assert.equal(byName('Gemini 4 Hydrogen').evidence.mirrorcode.uncertainty, 11.5)
 assert.equal(byName('Gemini 4 Hydrogen').evidence.vibecode.uncertainty, 3.76)
 assert.equal(byName('Gemini 4 Hydrogen').evidence.vibecode.date, null)
 assert.equal(byName('Gemini 4 Hydrogen').evidence.vibecodeold.value, 87.78)

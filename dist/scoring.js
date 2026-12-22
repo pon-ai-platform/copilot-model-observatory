@@ -13,7 +13,7 @@ export const capabilities = [
   { id: 'program', short: 'Building programs', benchmarks: ['program', 'mirrorcode'] },
   { id: 'terminal', short: 'Terminal tasks', benchmarks: ['terminal41'] },
   { id: 'agentic', short: 'Long-running agent work', benchmarks: ['lbagentic', 'frontierswe'] },
-  { id: 'verified', short: 'Fixing bugs', benchmarks: ['multimodal', 'verified'] },
+  { id: 'verified', short: 'Fixing bugs', benchmarks: ['multimodal', 'verified', 'longtail'] },
   { id: 'pro', short: 'Complex code changes', benchmarks: ['pro2', 'rebench', 'frontiercode'] },
 ]
 export const defaults = Object.fromEntries(

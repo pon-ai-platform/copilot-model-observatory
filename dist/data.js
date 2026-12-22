@@ -1,5 +1,5 @@
 import { expandCatalog } from './expanded.js'
-export const checked = '2026-12-21'
+export const checked = '2026-12-22'
 // Release stamp: set by `node release.mjs` — the date-time this exact commit was published.
 export const released = '2026-12-21T09:15:25Z'
 export const sources = {
@@ -101,8 +101,10 @@ const rows = [
   ['Claude Sonnet 4.6', 'Anthropic', 3, 0.3, 3.75, 15],
   ['Claude Sonnet 5', 'Anthropic', 2, 0.2, 2.5, 10],
   ['Claude Sonnet 5.5', 'Anthropic', 2, 0.1, 2.5, 10],
+  ['Claude Sonnet 5.6', 'Anthropic', 2, 0.1, 2.5, 10],
   ['Claude Opus 4.8', 'Anthropic', 5, 0.5, 6.25, 25],
   ['Claude Opus 5.5', 'Anthropic', 4, 0.2, 5, 20],
+  ['Claude Opus 5.6', 'Anthropic', 4, 0.2, 5, 20],
   ['Claude Fable 5.1', 'Anthropic', 10, 0.25, 12.5, 50],
   ['Claude Fable 5.2', 'Anthropic', 8, 0.2, 10, 40],
   ['Gemini 4 Carbon', 'Google', 4, 0.2, null, 20],
@@ -266,6 +268,16 @@ for (const m of models) {
   if (m.name === 'Claude Opus 4.8')
     m.notes.push(
       'GitHub retired this model on November 16, 2026; it remains available to individual subscribers on annual Copilot plans.',
+    )
+  if (m.name === 'Claude Opus 5.6')
+    m.notes.push(
+      'GitHub lists it as GA (Powerful), rolling out to Copilot Pro+, Max, Business and Enterprise. Organizations without approved zero data retention must review the retention notice and opt in; Anthropic retains prompts and outputs by default to operate safety classifiers, not for training.',
+      'Anthropic reports 73.0% on Terminal-Bench 4.1. This is a vendor result and is not scored; the official leaderboard has no matching row in this snapshot.',
+    )
+  if (m.name === 'Claude Sonnet 5.6')
+    m.notes.push(
+      'Generally available in Copilot’s Versatile category, rolling out to Pro, Pro+, Max, Business and Enterprise. Sonnet 5.6 is enabled by default unless an administrator disables automatic model access or this model specifically.',
+      'Anthropic reports 67.9% on Terminal-Bench 4.1. This is a vendor result and is not scored; the official leaderboard has no matching row in this snapshot.',
     )
   if (m.name === 'MAI Code 2')
     m.notes.push(
